@@ -1,0 +1,14 @@
+key_bits,trials,succeeded,avg_seconds,min_seconds,max_seconds,status,algorithm,platform
+32,3,3,0.000135,0.000057,0.000221,OK,pollard_rho,Windows 11 / Python 3.13.9
+40,3,3,0.000313,0.000204,0.000393,OK,pollard_rho,Windows 11 / Python 3.13.9
+48,3,3,0.001197,0.000675,0.001958,OK,pollard_rho,Windows 11 / Python 3.13.9
+56,3,3,0.003916,0.003573,0.004319,OK,pollard_rho,Windows 11 / Python 3.13.9
+64,3,3,0.015786,0.010558,0.018507,OK,pollard_rho,Windows 11 / Python 3.13.9
+72,3,3,0.053766,0.034537,0.087078,OK,pollard_rho,Windows 11 / Python 3.13.9
+80,2,2,0.099619,0.095931,0.103308,OK,pollard_rho,Windows 11 / Python 3.13.9
+88,2,2,0.980184,0.700287,1.260081,OK,pollard_rho,Windows 11 / Python 3.13.9
+96,2,0,,,,TIMEOUT (>5.0s),pollard_rho,Windows 11 / Python 3.13.9
+104,2,0,,,,TIMEOUT (>5.0s),pollard_rho,Windows 11 / Python 3.13.9
+112,3,0,,,,TIMEOUT (>5.0s),pollard_rho,Windows 11 / Python 3.13.9
+120,3,0,,,,TIMEOUT (>5.0s),pollard_rho,Windows 11 / Python 3.13.9
+128,3,0,,,,TIMEOUT (>5.0s),pollard_rho,Windows 11 / Python 3.13.9

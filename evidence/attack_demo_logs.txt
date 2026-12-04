@@ -1,0 +1,82 @@
+==============================================================================
+PHẦN 1: CÀI ĐẶT RSA TỪ ĐẦU (MILLER-RABIN, EUCLID MỞ RỘNG, BÌNH PHƯƠNG & NHÂN)
+==============================================================================
+[1.1] Ví dụ tính tay tham số nhỏ:
+      p = 61, q = 53 => n = 3233, phi(n) = 3120
+      e = 17 => d = e^(-1) mod phi(n) = 2753
+      m = 65 -> c = m^e mod n = 2790 -> giải mã c^d mod n = 65 (Khớp: True)
+
+[1.2] Sinh khóa 1024-bit (dùng secrets + Miller-Rabin) & mã hóa/giải mã:
+      Đã lưu khóa demo tại: data\demo_keys\rsa_1024_demo.json
+      Độ dài modulus n : 1024 bit, e = 65537
+      Bản rõ gốc       : Xin chao ATTT - Nhom 06 - DT08!
+      Bản mã (hex rút gọn): 0x3078bbef00a50312d889b8b61ea630465e23f109...
+      Giải mã thu được : Xin chao ATTT - Nhom 06 - DT08! (Khớp: True)
+
+==============================================================================
+PHẦN 2: TÁI HIỆN 3 TẤN CÔNG TRÊN TEXTBOOK RSA
+==============================================================================
+
+[2.1A] Tấn công 1A - Mũ công khai nhỏ e = 3 (trường hợp trực tiếp m^3 < n):
+      Bản rõ gốc      : SECRET_E3 (bit_length(m^3) = 212 < 1024)
+      Tấn công thành công: True
+      Bản rõ khôi phục: SECRET_E3
+      Ghi chú         : Khôi phục thành công bản rõ vì m^3 < n (không xảy ra phép lấy dư mod n).
+
+[2.1B] Tấn công 1B - Håstad's Broadcast Attack (cùng bản rõ gửi cho 3 người dùng e = 3):
+      Bản rõ gốc      : Thong diep Broadcast (m^3 > n) bi pha bang CRT!
+      Tấn công thành công: True
+      Bản rõ khôi phục: Thong diep Broadcast (m^3 > n) bi pha bang CRT!
+      Ghi chú         : Khôi phục thành công bản rõ từ 3 bản mã bằng Định lý số dư Trung Hoa + căn bậc 3.
+
+[2.2] Tấn công 2 - Dùng chung modulus n (Common Modulus Attack):
+      Dùng chung n (1024-bit) với e1 = 17, e2 = 65537
+      Bản rõ gốc      : COMMON_MODULUS_LEAKED!
+      Tấn công thành công: True (s1 = 30841, s2 = -8)
+      Bản rõ khôi phục: COMMON_MODULUS_LEAKED!
+
+[2.3] Tấn công 3 - Phân tích thừa số khóa ngắn (Pollard's Rho Brent, khóa 56-bit):
+      Modulus n (56-bit) = 41345832890196071
+      Phân tích thành công: True trong 0.00478 giây
+      Tìm được p = 174056983, q = 237541937
+      Khôi phục khóa bí mật d và giải mã: 123456789012 (Khớp bản rõ 123456789012: True)
+
+==============================================================================
+PHẦN 3: PHÒNG THỦ BẰNG RSA-OAEP (SHA-256) & THAM SỐ AN TOÀN
+==============================================================================
+[3.1] Tính ngẫu nhiên hóa (IND-CPA) của RSA-OAEP:
+      Cùng 1 bản rõ mã hóa 2 lần ra 2 bản mã khác nhau: True
+      Giải mã bản mã 1 khớp bản rõ gốc: True
+
+[3.2] Thử lại tấn công e = 3 sau khi bật đệm OAEP:
+      Tấn công trực tiếp thành công: False -> ĐÃ BỊ CHẶN!
+      Lý do: c không phải là lũy thừa bậc e đúng (m^e >= n hoặc đã dùng padding OAEP).
+
+[3.3] Kiểm tra toàn vẹn khi kẻ tấn công sửa 1 byte bản mã OAEP:
+      Phát hiện và từ chối bản mã bị sửa: True (Giải mã OAEP thất bại (bản mã bị thay đổi hoặc sai khóa).)
+
+[3.4] Lưu ý: Thư viện tùy chọn `cryptography` chưa cài; đang chạy chuẩn RFC 8017 thuần Python.
+
+==============================================================================
+PHẦN 4: ĐO THỜI GIAN PHÂN TÍCH THỪA SỐ THEO ĐỘ DÀI KHÓA (32–128 BIT)
+==============================================================================
+
+[Benchmark] Đang đo thời gian phân tích thừa số (pollard_rho, timeout=5.0s/mẫu)...
+  Bit | Thành công |    TB (giây) |   Min (giây) |   Max (giây) | Trạng thái
+----------------------------------------------------------------------------
+   32 |        3/3 |     0.000135 |     0.000057 |     0.000221 | OK
+   40 |        3/3 |     0.000313 |     0.000204 |     0.000393 | OK
+   48 |        3/3 |     0.001197 |     0.000675 |     0.001958 | OK
+   56 |        3/3 |     0.003916 |     0.003573 |     0.004319 | OK
+   64 |        3/3 |     0.015786 |     0.010558 |     0.018507 | OK
+   72 |        3/3 |     0.053766 |     0.034537 |     0.087078 | OK
+   80 |        2/2 |     0.099619 |     0.095931 |     0.103308 | OK
+   88 |        2/2 |     0.980184 |     0.700287 |     1.260081 | OK
+   96 |        0/2 |          N/A |          N/A |          N/A | TIMEOUT (>5.0s)
+  104 |        0/2 |          N/A |          N/A |          N/A | TIMEOUT (>5.0s)
+  112 |        0/3 |          N/A |          N/A |          N/A | TIMEOUT (>5.0s)
+  120 |        0/3 |          N/A |          N/A |          N/A | TIMEOUT (>5.0s)
+  128 |        0/3 |          N/A |          N/A |          N/A | TIMEOUT (>5.0s)
+
+Đã lưu bảng số liệu : evidence\benchmark_results.csv
+Đã lưu biểu đồ      : evidence\factoring_time_chart.png

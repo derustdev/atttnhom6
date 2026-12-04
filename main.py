@@ -1,0 +1,10 @@
+"""
+Tệp: main.py (Wrapper ở thư mục gốc)
+Tác giả: Thành viên 1 - Nhóm 06 (ĐT08)
+Mô tả: Cho phép chạy trực tiếp bằng lệnh `python main.py` ngay tại thư mục gốc dự án.
+"""
+
+from src.main import main
+
+if __name__ == "__main__":
+    main()

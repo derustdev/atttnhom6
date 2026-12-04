@@ -1,0 +1,7 @@
+# Thư viện vẽ biểu đồ (bắt buộc cho benchmark)
+matplotlib>=3.8.0
+
+# Thư viện tùy chọn để đối chiếu chuẩn & tăng tốc phân tích thừa số khóa lớn
+# (Dự án vẫn chạy đầy đủ bằng thư viện chuẩn Python nếu chưa cài các gói dưới)
+cryptography>=42.0.0
+sympy>=1.12

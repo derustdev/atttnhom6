@@ -1,0 +1,6 @@
+{
+  "bit_lengths": [32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128],
+  "trials_per_bit": 3,
+  "timeout_seconds": 5.0,
+  "method": "pollard_rho"
+}
