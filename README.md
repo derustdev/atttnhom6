@@ -77,8 +77,10 @@ python -m unittest discover -s tests -v
 Với cấu hình mặc định (`pollard_rho`, timeout 5 giây), khóa từ 32 đến 88 bit được phân tích
 thành công; từ 96 bit trở lên ghi `TIMEOUT (>5.0s)` trong `evidence/benchmark_results.csv`.
 Đây là kết quả đúng kỳ vọng (độ phức tạp Pollard's Rho tăng theo khoảng n^(1/4)), không phải lỗi.
-Lưu ý: 96 và 104 bit được đo thật và hết giờ; sau 2 mốc hết giờ liên tiếp, `src/benchmark.py`
-tự ghi `TIMEOUT` cho các mốc còn lại (112–128 bit) mà không chạy, để tránh chờ vô ích.
+Lưu ý: mỗi lần chạy sinh khóa mới nên mốc bắt đầu hết giờ có thể lệch so với CSV đã lưu.
+Sau 2 mốc liên tiếp không thành công trọn vẹn (`TIMEOUT` hoặc `PARTIAL`), `src/benchmark.py`
+tự ghi `TIMEOUT` cho các mốc còn lại mà không chạy, để tránh chờ vô ích; trong CSV đã lưu,
+96 và 104 bit được đo thật, còn 112–128 bit là các mốc bị bỏ qua theo quy tắc này.
 Muốn có số liệu cho 96–128 bit, tăng `"timeout_seconds"`, hoặc đổi `"method": "sympy"`
 (cần cài `sympy`) trong `config/benchmark_config.json`.
 

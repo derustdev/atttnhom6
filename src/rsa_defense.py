@@ -38,6 +38,10 @@ except ImportError:
     HAS_CRYPTOGRAPHY = False
 
 
+# Một thông báo chung cho mọi lỗi giải mã OAEP để không phân biệt được nguyên nhân.
+_OAEP_DECRYPT_ERROR = "Giải mã OAEP thất bại (bản mã không hợp lệ hoặc sai khóa)."
+
+
 def _mgf1_sha256(seed: bytes, mask_len: int) -> bytes:
     """Hàm sinh mặt nạ MGF1 dùng SHA-256 theo RFC 8017 mục B.2.1."""
     output = bytearray()
@@ -103,11 +107,11 @@ def oaep_decrypt(ciphertext: bytes, private_key: RSAPrivateKey, label: bytes = b
     h_len = hashlib.sha256().digest_size
 
     if len(ciphertext) != k or k < 2 * h_len + 2:
-        raise ValueError("Giải mã OAEP thất bại (bản mã hoặc khóa không hợp lệ).")
+        raise ValueError(_OAEP_DECRYPT_ERROR)
 
     c_int = bytes_to_int(ciphertext)
     if c_int >= private_key.n:
-        raise ValueError("Giải mã OAEP thất bại (bản mã hoặc khóa không hợp lệ).")
+        raise ValueError(_OAEP_DECRYPT_ERROR)
 
     m_int = decrypt_int(c_int, private_key)
     em = int_to_bytes(m_int, length=k)
@@ -139,7 +143,7 @@ def oaep_decrypt(ciphertext: bytes, private_key: RSAPrivateKey, label: bytes = b
         found |= is_one
 
     if y != 0 or not hash_ok or invalid or not found:
-        raise ValueError("Giải mã OAEP thất bại (bản mã bị thay đổi hoặc sai khóa).")
+        raise ValueError(_OAEP_DECRYPT_ERROR)
 
     return rest[sep_index + 1 :]
 
