@@ -14,6 +14,3 @@ Thumbs.db
 
 # File nén nộp bài (tránh commit file zip lớn lên Git)
 *.zip
-
-# Khóa demo do `python main.py` sinh khi chạy, không commit
-data/demo_keys/*.json
