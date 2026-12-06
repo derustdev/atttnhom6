@@ -38,6 +38,10 @@ except ImportError:
     HAS_CRYPTOGRAPHY = False
 
 
+# Một thông báo chung cho mọi lỗi giải mã OAEP để không phân biệt được nguyên nhân.
+_OAEP_DECRYPT_ERROR = "Giải mã OAEP thất bại (bản mã không hợp lệ hoặc sai khóa)."
+
+
 def _mgf1_sha256(seed: bytes, mask_len: int) -> bytes:
     """Hàm sinh mặt nạ MGF1 dùng SHA-256 theo RFC 8017 mục B.2.1."""
     output = bytearray()
@@ -91,17 +95,23 @@ def oaep_decrypt(ciphertext: bytes, private_key: RSAPrivateKey, label: bytes = b
     """Giải mã RSA-OAEP (SHA-256) theo chuẩn RFC 8017 mục 7.1.2.
 
     Mọi sai lệch (dù chỉ 1 bit/1 byte trên bản mã hay sai khóa) đều trả về cùng một
-    thông báo lỗi chung để tránh lộ thông tin padding oracle.
+    thông báo lỗi chung và vòng dò byte 0x01 luôn đi hết khối DB (không dừng sớm),
+    nhằm giảm rò rỉ thông tin kiểu padding oracle (Manger).
+
+    Giới hạn: Python không đảm bảo thời gian chạy hằng định (phép toán số nguyên lớn,
+    so sánh, cắt chuỗi đều phụ thuộc dữ liệu), nên đây chỉ là biện pháp giảm thiểu,
+    KHÔNG chống được hoàn toàn tấn công kênh kề thời gian. Hệ thống thực tế nên dùng
+    thư viện đã kiểm định như `cryptography`.
     """
     k = (private_key.n.bit_length() + 7) // 8
     h_len = hashlib.sha256().digest_size
 
     if len(ciphertext) != k or k < 2 * h_len + 2:
-        raise ValueError("Giải mã OAEP thất bại (bản mã hoặc khóa không hợp lệ).")
+        raise ValueError(_OAEP_DECRYPT_ERROR)
 
     c_int = bytes_to_int(ciphertext)
     if c_int >= private_key.n:
-        raise ValueError("Giải mã OAEP thất bại (bản mã hoặc khóa không hợp lệ).")
+        raise ValueError(_OAEP_DECRYPT_ERROR)
 
     m_int = decrypt_int(c_int, private_key)
     em = int_to_bytes(m_int, length=k)
@@ -120,18 +130,20 @@ def oaep_decrypt(ciphertext: bytes, private_key: RSAPrivateKey, label: bytes = b
     hash_ok = hmac.compare_digest(l_hash, l_hash_prime)
 
     rest = db[h_len:]
-    sep_index = -1
-    padding_ok = True
+    # Duyệt hết khối, không break: ghi vị trí 0x01 đầu tiên và đánh dấu byte lạ đứng trước nó.
+    found = 0
+    sep_index = 0
+    invalid = 0
     for idx, byte_val in enumerate(rest):
-        if byte_val == 0x01:
-            sep_index = idx
-            break
-        if byte_val != 0x00:
-            padding_ok = False
-            break
+        is_one = int(byte_val == 0x01)
+        is_zero = int(byte_val == 0x00)
+        first_one = is_one & (1 - found)
+        sep_index |= idx * first_one
+        invalid |= (1 - found) & (1 - is_one) & (1 - is_zero)
+        found |= is_one
 
-    if y != 0 or not hash_ok or not padding_ok or sep_index == -1:
-        raise ValueError("Giải mã OAEP thất bại (bản mã bị thay đổi hoặc sai khóa).")
+    if y != 0 or not hash_ok or invalid or not found:
+        raise ValueError(_OAEP_DECRYPT_ERROR)
 
     return rest[sep_index + 1 :]
 

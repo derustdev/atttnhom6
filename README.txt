@@ -50,7 +50,20 @@ Tên đề tài: Cài đặt RSA từ đầu và các tấn công RSA "sách gi�
 - 3 tấn công Textbook RSA & phòng thủ OAEP: xem Phần 2 & Phần 3 trong `evidence/attack_demo_logs.txt`.
 - Bảng số liệu & biểu đồ 32–128 bit: chạy `python main.py` (tự sinh CSV + PNG trong `evidence/`).
 - Bảng 15 ca kiểm thử (TC01–TC15): chạy `python -m unittest discover -s tests -v`.
+- Lưu ý về benchmark: với cấu hình mặc định (`pollard_rho`, timeout 5 giây), khóa 32–88 bit
+  phân tích thành công; 96 và 104 bit được đo và hết giờ. Sau 2 mốc liên tiếp không thành công
+  trọn vẹn (TIMEOUT hoặc PARTIAL), `src/benchmark.py` tự ghi TIMEOUT cho các mốc còn lại
+  (112–128 bit) mà không chạy. Mỗi lần chạy sinh khóa mới nên mốc bắt đầu hết giờ có thể lệch
+  so với CSV đã lưu. Muốn có số liệu đủ 32–128 bit: tăng "timeout_seconds", hoặc đổi
+  "method": "sympy" (cần cài sympy) trong `config/benchmark_config.json`.
 
-6. LƯU Ý ĐẠO ĐỨC & AN TOÀN
+6. GIỚI HẠN ĐÃ BIẾT
+- RSA-OAEP tự cài không dừng sớm khi dò padding và dùng một thông báo lỗi chung, nhưng Python
+  không đảm bảo thời gian chạy hằng định, nên chưa chống được hoàn toàn tấn công kênh kề
+  thời gian. Hệ thống thực tế nên dùng thư viện đã kiểm định (`cryptography`).
+- Textbook RSA mã hóa số nguyên nên các byte 0x00 ở đầu bản rõ không được giữ lại khi giải mã
+  văn bản (`decrypt_text`); không ảnh hưởng tới văn bản UTF-8 thông thường.
+
+7. LƯU Ý ĐẠO ĐỨC & AN TOÀN
 - Mọi khóa trong `data/demo_keys/` là khóa thử nghiệm sinh mới hoàn toàn, chỉ dùng cho mục đích học thuật.
 - Không hard-code khóa bí mật trong mã nguồn; toàn bộ sinh số ngẫu nhiên dùng `secrets`.
