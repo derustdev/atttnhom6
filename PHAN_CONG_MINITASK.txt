@@ -1,147 +1,60 @@
 ================================================================================
-BẢNG PHÂN CÔNG CÁC PHẦN CÒN THIẾU - NHÓM 06 - ĐỀ TÀI 08 (ĐT08)
-Repo GitHub: https://github.com/derustdev/atttnhom6
-Trạng thái hiện tại: TV1 (Trưởng nhóm) đã hoàn thiện Codebase lõi (`src/`),
-Backend API (`server.py`) và Giao diện Web Editorial (`web/`).
-Dưới đây là 5 mảng CÒN THIẾU chia đều cho 5 thành viên còn lại (TV2..TV6).
+BẢNG PHÂN CÔNG CODE THEO NHÁNH GITHUB - NHÓM 06 - ĐỀ TÀI 08 (ĐT08)
+Repo: https://github.com/derustdev/atttnhom6
+Nguyên tắc: Cả 6 thành viên đều có tệp CODE đứng tên và nhánh riêng trên GitHub
+(không đụng file nhau để tránh merge conflict).
 ================================================================================
 
-QUY ƯỚC CHUNG:
-- Mỗi bạn làm trên 1 nhánh Git riêng (`git checkout -b <ten-nhanh>`), cấu hình
-  `git config user.name` & `user.email` cá nhân rồi tạo Pull Request để TV1 merge.
-- Các bạn làm Báo cáo / Slide / Video đẩy sản phẩm vào thư mục `docs/` (hoặc gốc
-  theo đúng tên `BaoCao.pdf`, `Slide.pdf`, `video_demo.mp4`) để có lịch sử commit.
-- Cả 6 thành viên đều phải tự nắm 3 bài tính tay nhỏ để trả lời Vấn đáp 5 phút:
-  (1) 3^13 mod 17 bằng Bình phương & Nhân; (2) 7^(-1) mod 40 bằng Euclid mở rộng;
-  (3) 1 vòng kiểm tra Miller-Rabin với cơ số a = 2.
+1. TV1 (Trưởng nhóm) | Nhánh: `main`
+   - Tệp: `main.py`, `src/main.py`, `server.py`, `README.txt`
+   - Code: Quản lý codebase nền, review & merge 5 PR, tích hợp & đóng gói `Nhom06_DT08.zip`.
+   - Báo cáo: Mục 1, 2, 8 (Bìa, Giới thiệu, Bảng phân công có chữ ký + Git log).
 
-================================================================================
-1. TV2 — KIỂM THỬ MỞ RỘNG, BENCHMARK CHUẨN & MINH CHỨNG (`tests/`, `evidence/`)
-   Nhánh Git: `feat/tv2-tests-benchmark`
-================================================================================
-[T2.1] Bổ sung 3 test case mới (TC16–TC18) vào `tests/test_rsa.py`:
-  - TC16: Đối chiếu chéo RSA-OAEP với thư viện chuẩn `cryptography` (gọi hàm
-          `verify_with_cryptography_library` đã có sẵn trong `src/rsa_defense.py`;
-          dùng `unittest.skipUnless(HAS_CRYPTOGRAPHY, ...)` để không lỗi trên máy chưa cài).
-  - TC17: Kịch bản tấn công thất bại:
-          + Direct e=3 thất bại khi m^3 >= n (chỉ có 1 người nhận).
-          + Common Modulus trả `success=False` khi gcd(e1, e2) != 1.
-  - TC18: Kiểm thử API của `server.py` (GET `/` trả 200, POST `/api/rsa/hand-example`
-          trả 200 với đầu vào đúng và trả 400 với đầu vào sai).
+2. TV2 | Nhánh: `feat/tv2-math-trace`
+   - Tệp: `src/math_utils.py`, `src/rsa_core.py`
+   - Code cần bổ sung:
+     + `mod_exp_trace(base, exponent, modulus)` -> trả (ket_qua, list_cac_buoc_bit)
+     + `extended_gcd_trace(a, b)` -> trả (g, x, y, list_bang_euclid)
+     + `miller_rabin_trace(n, bases=(2, 3, 5))` -> trả (is_prime, list_vong_kiem_tra)
+     + `validate_rsa_params(bits, e)` trong `rsa_core.py` cảnh báo tham số yếu (e=3, bits<1024).
+   - Báo cáo & Slide: Mục 3.1 (Lý thuyết + tính tay p=61, q=53), Mục 4.2 (Mã giả) + 2 slide.
 
-[T2.2] Chạy thực nghiệm Benchmark 32–128 bit & gom minh chứng vào `evidence/`:
-  - Cài `pip install cryptography sympy` trên máy thực nghiệm.
-  - Chạy lại `python main.py` (có thể tăng `timeout_seconds: 10.0` trong
-    `config/benchmark_config.json`) và chạy thêm 1 lượt đối chiếu `sympy` (nếu muốn
-    có số đo thực tế sâu hơn mốc 88 bit).
-  - Chụp ảnh màn hình rõ nét lưu vào `evidence/`:
-      + `evidence/unittest_pass.png` (terminal chạy `python -m unittest discover -s tests -v`)
-      + `evidence/web_demo_1.png`, `evidence/web_demo_2.png` (giao diện Web chạy các chương)
-  - Ghi lại thông số máy đo (CPU, RAM, OS, phiên bản Python & thư viện) gửi cho TV3 & TV4.
+3. TV3 | Nhánh: `feat/tv3-attacks-e3-common`
+   - Tệp: `src/attacks/small_e.py`, `src/attacks/common_modulus.py`
+   - Code cần bổ sung:
+     + `demo_small_e_comparison()` trong `small_e.py` so sánh: m^3 < n (bị phá) vs
+       m^3 >= n chỉ 1 người nhận (thất bại) vs gửi 3 người nhận (bị phá bằng CRT).
+     + `demo_common_modulus_edge_cases()` trong `common_modulus.py` kiểm chứng trường hợp
+       gcd(e1, e2) != 1 và in rõ từng bước tính s1, s2 (kể cả xử lý số mũ âm).
+   - Báo cáo & Slide: Mục 3.2 (Threat Model), Mục 6.2 (Tấn công 1 & 2) + 2 slide.
 
-[T2.3] Cập nhật tên tác giả thật ở đầu `tests/test_rsa.py` và rà soát `README.txt`.
+4. TV4 | Nhánh: `feat/tv4-factoring-benchmark`
+   - Tệp: `src/attacks/factoring.py`, `src/benchmark.py`, `config/benchmark_config.json`
+   - Code cần bổ sung:
+     + `pollards_p_minus_1(n, bound=10000)` trong `factoring.py` (thuật toán Pollard p-1).
+     + `demo_fermat_close_primes(bits=64)` sinh p, q gần nhau chứng minh Fermat phá < 0.01s.
+     + Chạy `benchmark.py` đo 32–128 bit (so sánh `pollard_rho` và `sympy` nếu cài),
+       cập nhật `evidence/benchmark_results.csv` và `evidence/factoring_time_chart.png`.
+   - Báo cáo & Slide: Mục 6.3 (Số liệu & biểu đồ), Mục 7 (Đánh giá & câu hỏi trọng tâm) + 2 slide.
 
-* Đầu ra bàn giao: PR có 18/18 test PASS, đầy đủ CSV + PNG + ảnh chụp trong `evidence/`.
+5. TV5 | Nhánh: `feat/tv5-defense-tests`
+   - Tệp: `src/rsa_defense.py`, `tests/test_rsa.py`
+   - Code cần bổ sung:
+     + Nâng bộ kiểm thử từ 15 lên 20 test cases (TC16–TC20):
+       * TC16: Đối chiếu chéo RSA-OAEP với thư viện chuẩn `cryptography`.
+       * TC17: Kiểm thử các hàm `*_trace` của TV2 khớp kết quả hàm chính.
+       * TC18: Kiểm thử kịch bản tấn công thất bại của TV3.
+       * TC19: Kiểm thử Fermat (p, q gần nhau) và Pollard p-1 của TV4.
+       * TC20: Kiểm thử tự động các endpoint HTTP của `server.py` (200 OK & 400 Bad Request).
+     + Chụp ảnh màn hình `python -m unittest discover -s tests -v` PASS lưu `evidence/unittest_pass.png`.
+   - Báo cáo & Slide: Mục 5 (Cài đặt & an toàn), Mục 6.1 & 6.4, Mục 9 (Tham khảo + AI) + 2 slide.
 
-
-================================================================================
-2. TV3 — BÁO CÁO PHẦN 1: MỤC 1 ĐẾN MỤC 5 (`docs/BaoCao_Phan1.docx`)
-   Nhánh Git: `docs/tv3-report-part1`
-================================================================================
-[T3.1] Mục 1 (Bìa) & Mục 2 (Giới thiệu bài toán):
-  - Bìa đầy đủ: tên học phần (An toàn Thông tin - 31221010), tên đề tài ĐT08,
-    danh sách 6 thành viên & MSSV.
-  - Mục 2: Câu hỏi trọng tâm *"Những cách dùng RSA nào bị phá dù thuật toán đúng?"*,
-    phạm vi đề tài, giả định và bảng cấu hình môi trường lab (lấy từ TV2).
-
-[T3.2] Mục 3 (Cơ sở lý thuyết & Mô hình mối đe dọa):
-  - 3.1 Lý thuyết toán học: RSA, Miller-Rabin, Euclid mở rộng, Bình phương & Nhân.
-  - 3.2 Ví dụ tính tay từng bước với tham số nhỏ:
-        `p = 61, q = 53 -> n = 3233, phi(n) = 3120, e = 17, d = 2753, m = 65 -> c = 2790`.
-  - 3.3 Mô hình mối đe dọa (Threat Model): tài sản cần bảo vệ (`m, d, p, q`), mục tiêu
-        an toàn (Bí mật, Toàn vẹn), kẻ tấn công biết gì (`n, e, c`) và làm được gì.
-
-[T3.3] Mục 4 (Thiết kế) & Mục 5 (Cài đặt & Thực hành an toàn):
-  - Mục 4: Sơ đồ kiến trúc 3 lớp (`src/` -> `server.py` -> `web/`), cấu trúc tệp khóa
-    JSON trong `data/demo_keys/`, và **mã giả / lưu đồ** cho 3 thuật toán chính.
-  - Mục 5: Giải thích ngắn các đoạn code quan trọng (KHÔNG chép toàn bộ code); bảng
-    phân biệt phần tự cài vs thư viện chuẩn + phiên bản; giải thích vì sao dùng
-    `secrets` thay vì `random` và không hard-code khóa.
-
-* Đầu ra bàn giao: Bản thảo Mục 1–5 (~6–9 trang) gửi cho TV4 ghép thành `BaoCao.pdf`.
-
-
-================================================================================
-3. TV4 — BÁO CÁO PHẦN 2 (MỤC 6–9) & TỔNG BIÊN TẬP `BaoCao.pdf`
-   Nhánh Git: `docs/tv4-report-part2-final`
-================================================================================
-[T4.1] Mục 6 (Kiểm thử, Tấn công thử và Kết quả):
-  - 6.1 Bảng tổng hợp 18 ca kiểm thử (Mã TC | Loại | Đầu vào | Kỳ vọng | Kết quả) + ảnh `unittest_pass.png`.
-  - 6.2 Kết quả 3 tấn công Textbook RSA (e=3 trực tiếp + Broadcast, Common Modulus, Factoring)
-        kèm ảnh/log từ `evidence/attack_demo_logs.txt` và giao diện Web.
-  - 6.3 So sánh **Trước & Sau phòng thủ RSA-OAEP** (2 bản mã khác nhau, chặn e=3, phát hiện sửa 1 byte).
-  - 6.4 Bảng số liệu đo thời gian 32–128 bit (`evidence/benchmark_results.csv`) + biểu đồ `factoring_time_chart.png`.
-
-[T4.2] Mục 7 (Đánh giá), Mục 8 (Phân công) & Mục 9 (Tài liệu tham khảo):
-  - Mục 7: Trả lời trực diện câu hỏi trọng tâm bằng số liệu thực nghiệm; nêu điểm đã làm được,
-    hạn chế (chưa chống tấn công kênh kề timing attack), rủi ro còn lại & hướng mở rộng.
-  - Mục 8: Bảng phân công 6 thành viên (% đóng góp + **chữ ký xác nhận cả 6 bạn**) +
-    nhật ký 3 tuần / ảnh `git log`.
-  - Mục 9: Tài liệu tham khảo chuẩn IEEE hoặc APA (Mark Stamp Ch.4, RFC 8017, NIST SP 800-56B...)
-    và **mục khai báo sử dụng công cụ AI trung thực**.
-
-[T4.3] Tổng biên tập & xuất `BaoCao.pdf`:
-  - Ghép phần TV3 + TV4, căn chỉnh font, mục lục tự động, đánh số hình/bảng nhất quán.
-  - Kiểm tra đúng yêu cầu **10–20 trang (không tính phụ lục)** -> xuất `BaoCao.pdf` ở thư mục gốc.
-
-* Đầu ra bàn giao: Tệp `BaoCao.pdf` hoàn chỉnh (đủ 9 mục, 10–20 trang).
-
-
-================================================================================
-4. TV5 — THIẾT KẾ `Slide.pdf` & KỊCH BẢN THUYẾT TRÌNH 10 PHÚT
-   Nhánh Git: `docs/tv5-slides`
-================================================================================
-[T5.1] Thiết kế bộ Slide (`Slide.pdf` / `Slide.pptx` — 12 đến 15 slide):
-  - Đồng bộ tông màu với giao diện Web Editorial (nền `#F6F5F0`, chữ `#141414`, nhấn `#C84B31`)
-    để khi chuyển qua lại giữa Slide và Web Demo trên máy chiếu cực kỳ chuyên nghiệp.
-  - Cấu trúc 10 phút:
-      + Slide 1–2 : Bài toán, câu hỏi trọng tâm & Threat Model (1,5 phút)
-      + Slide 3–4 : Kiến trúc & 3 thuật toán tự cài (1,5 phút)
-      + Slide 5–7 : Cơ chế 3 tấn công & Phòng thủ RSA-OAEP (2 phút)
-      + Slide 8–10: Khung dẫn vào Demo trực tiếp trên Web `localhost:8000` (3 phút)
-      + Slide 11–13: Kết quả 18 Test Cases, Biểu đồ 32–128 bit & Kết luận (2 phút)
-
-[T5.2] Kịch bản nói & Ôn vấn đáp cho cả 6 người:
-  - Viết speaker notes chia đều thời lượng cho đủ 6 thành viên (~1,5 phút/người) vì Rubric
-    bắt buộc **mọi thành viên đều tham gia trình bày**.
-  - Tổng hợp 1 trang tóm tắt lời giải 3 bài tính tay nhỏ gửi nhóm ôn trước buổi bảo vệ.
-
-* Đầu ra bàn giao: Tệp `Slide.pdf` (kèm `.pptx` trong `docs/`) + kịch bản nói 6 người.
-
-
-================================================================================
-5. TV6 — QUAY `video_demo.mp4` (<= 5 PHÚT), RÀ SOÁT WEB & TEST ĐÓNG GÓI
-   Nhánh Git: `feat/tv6-video-polish`
-================================================================================
-[T6.1] Quay & dựng `video_demo.mp4` (bắt buộc trong gói nộp, tối đa 5 phút):
-  - Quay màn hình sắc nét (1080p, có thuyết minh ngắn hoặc phụ đề rõ từng bước):
-      1. Chạy `python main.py` & `python -m unittest discover -s tests -v` (PASS 100%).
-      2. Chạy `python server.py`, mở `http://127.0.0.1:8000` thao tác trực tiếp qua 5 Chương:
-         Sinh khóa & tính tay -> 3 Tấn công bị phá -> Phòng thủ RSA-OAEP chặn & báo lỗi sửa 1 byte
-         -> Biểu đồ 32–128 bit & bấm nút chạy 18 Test Cases ngay trên Web.
-  - Xuất `video_demo.mp4` (<= 5 phút). Nếu file quá nặng, upload Google Drive công khai
-    và ghi đường dẫn rõ ràng trong `README.txt`.
-
-[T6.2] Rà soát giao diện Web & hoàn thiện tên tác giả:
-  - Kiểm tra chính tả, hiển thị trên màn hình nhỏ/máy chiếu trong `web/index.html`, `web/style.css`,
-    `web/app.js` (sửa lỗi hiển thị nếu có, thêm nút "Sao chép kết quả" nếu muốn).
-  - Phối hợp TV1 điền đúng **Họ tên + MSSV** của các thành viên vào dòng `Tác giả:` ở đầu
-    toàn bộ các tệp `.py` và `web/*`.
-
-[T6.3] Kiểm thử đóng gói trên máy sạch (UAT):
-  - Nhận bản `Nhom06_DT08.zip` từ TV1, giải nén sang thư mục hoàn toàn mới, chạy thử từng
-    lệnh trong `README.txt` (`python main.py`, `python server.py`, `unittest`) xác nhận 0 lỗi.
-  - Nhắc cả 6 thành viên chuẩn bị **Phiếu đánh giá đồng đẳng** (chấm kín thang 1–5 nộp GV).
-
-* Đầu ra bàn giao: `video_demo.mp4` (<= 5 phút), danh sách rà soát sạch lỗi trước giờ nộp.
+6. TV6 | Nhánh: `feat/tv6-web-ui-enhance`
+   - Tệp: `web/index.html`, `web/style.css`, `web/app.js`, `server.py`
+   - Code cần bổ sung:
+     + Thêm endpoint `POST /api/rsa/trace` trong `server.py` (gọi hàm trace từng bước).
+     + Thêm nút "Sao chép kết quả (Copy)" trên các khung kết quả và mục xem từng bước
+       thuật toán ngay trong Chương 01 của giao diện Web Editorial.
+   - Báo cáo, Slide & Video: Mục 4.1 (Kiến trúc & Web), tổng biên tập `BaoCao.pdf` (10–20 trang),
+     `Slide.pdf` (12–15 slide) và quay `video_demo.mp4` (<= 5 phút).
 ================================================================================
