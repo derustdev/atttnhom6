@@ -27,6 +27,10 @@ Tên đề tài: Cài đặt RSA từ đầu và các tấn công RSA "sách gi�
 - Mở menu tương tác (đổi tham số trực tiếp khi thuyết trình/vấn đáp):
     python main.py --interactive
 
+- Mở giao diện Web Demo trực quan (Editorial 5 chương, 0 thư viện ngoài):
+    python server.py
+  Sau đó mở trình duyệt tại: http://127.0.0.1:8000
+
 - Chạy toàn bộ 15 trường hợp kiểm thử (TC01–TC15):
     python -m unittest discover -s tests -v
 
@@ -38,6 +42,7 @@ Tên đề tài: Cài đặt RSA từ đầu và các tấn công RSA "sách gi�
 - `src/attacks/common_modulus.py`: Tấn công 2 (dùng chung modulus n).
 - `src/attacks/factoring.py`     : Tấn công 3 (Pollard's Rho Brent, Fermat, Trial Division).
 - `src/benchmark.py`             : Đo thời gian phân tích thừa số 32–128 bit & vẽ biểu đồ.
+- `server.py` & `web/`           : Giao diện Web Demo cục bộ (5 chương, HTML/CSS/JS thuần).
 - `config/benchmark_config.json` : Cấu hình các mốc bit (32..128), số lần thử và timeout.
 - `data/demo_keys/`              : Khóa thử nghiệm sinh riêng cho demo ("CHỈ DÙNG ĐỂ DEMO").
 - `tests/test_rsa.py`            : 15 ca kiểm thử (chuẩn, biên, lỗi, tấn công & phòng thủ).
