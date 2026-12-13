@@ -5,12 +5,12 @@ Nguyên tắc: Cả 6 thành viên đều có tệp CODE đứng tên và nhánh
 (không đụng file nhau để tránh merge conflict).
 ================================================================================
 
-1. TV1 (Trưởng nhóm) | Nhánh: `main`
+1. TV1 — @derustdev (Lê Hữu Tài Chinh, Trưởng nhóm) | Nhánh: `main`
    - Tệp: `main.py`, `src/main.py`, `server.py`, `README.txt`
    - Code: Quản lý codebase nền, review & merge 5 PR, tích hợp & đóng gói `Nhom06_DT08.zip`.
    - Báo cáo: Mục 1, 2, 8 (Bìa, Giới thiệu, Bảng phân công có chữ ký + Git log).
 
-2. TV2 | Nhánh: `feat/tv2-math-trace`
+2. TV2 — @NTNThanh0609 (Nguyễn Tuấn Nhật Thanh) | Nhánh: `feat/tv2-math-trace`
    - Tệp: `src/math_utils.py`, `src/rsa_core.py`
    - Code cần bổ sung:
      + `mod_exp_trace(base, exponent, modulus)` -> trả (ket_qua, list_cac_buoc_bit)
@@ -19,7 +19,7 @@ Nguyên tắc: Cả 6 thành viên đều có tệp CODE đứng tên và nhánh
      + `validate_rsa_params(bits, e)` trong `rsa_core.py` cảnh báo tham số yếu (e=3, bits<1024).
    - Báo cáo & Slide: Mục 3.1 (Lý thuyết + tính tay p=61, q=53), Mục 4.2 (Mã giả) + 2 slide.
 
-3. TV3 | Nhánh: `feat/tv3-attacks-e3-common`
+3. TV3 — @quoctin88jr | Nhánh: `feat/tv3-attacks-e3-common`
    - Tệp: `src/attacks/small_e.py`, `src/attacks/common_modulus.py`
    - Code cần bổ sung:
      + `demo_small_e_comparison()` trong `small_e.py` so sánh: m^3 < n (bị phá) vs
@@ -28,7 +28,7 @@ Nguyên tắc: Cả 6 thành viên đều có tệp CODE đứng tên và nhánh
        gcd(e1, e2) != 1 và in rõ từng bước tính s1, s2 (kể cả xử lý số mũ âm).
    - Báo cáo & Slide: Mục 3.2 (Threat Model), Mục 6.2 (Tấn công 1 & 2) + 2 slide.
 
-4. TV4 | Nhánh: `feat/tv4-factoring-benchmark`
+4. TV4 — @let351862-max | Nhánh: `feat/tv4-factoring-benchmark`
    - Tệp: `src/attacks/factoring.py`, `src/benchmark.py`, `config/benchmark_config.json`
    - Code cần bổ sung:
      + `pollards_p_minus_1(n, bound=10000)` trong `factoring.py` (thuật toán Pollard p-1).
@@ -37,7 +37,7 @@ Nguyên tắc: Cả 6 thành viên đều có tệp CODE đứng tên và nhánh
        cập nhật `evidence/benchmark_results.csv` và `evidence/factoring_time_chart.png`.
    - Báo cáo & Slide: Mục 6.3 (Số liệu & biểu đồ), Mục 7 (Đánh giá & câu hỏi trọng tâm) + 2 slide.
 
-5. TV5 | Nhánh: `feat/tv5-defense-tests`
+5. TV5 — @kurunetwork (Phan Van Hop) | Nhánh: `feat/tv5-defense-tests`
    - Tệp: `src/rsa_defense.py`, `tests/test_rsa.py`
    - Code cần bổ sung:
      + Nâng bộ kiểm thử từ 15 lên 20 test cases (TC16–TC20):
@@ -49,7 +49,7 @@ Nguyên tắc: Cả 6 thành viên đều có tệp CODE đứng tên và nhánh
      + Chụp ảnh màn hình `python -m unittest discover -s tests -v` PASS lưu `evidence/unittest_pass.png`.
    - Báo cáo & Slide: Mục 5 (Cài đặt & an toàn), Mục 6.1 & 6.4, Mục 9 (Tham khảo + AI) + 2 slide.
 
-6. TV6 | Nhánh: `feat/tv6-web-ui-enhance`
+6. TV6 — @hai2k6it | Nhánh: `feat/tv6-web-ui-enhance`
    - Tệp: `web/index.html`, `web/style.css`, `web/app.js`, `server.py`
    - Code cần bổ sung:
      + Thêm endpoint `POST /api/rsa/trace` trong `server.py` (gọi hàm trace từng bước).
