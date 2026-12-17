@@ -1,6 +1,6 @@
 """
 Tệp: src/rsa_defense.py
-Tác giả: Thành viên 5 - Nhóm 06 (ĐT08)
+Tác giả: Phan Van Hop - 3120224064 (TV5, @kurunetwork) - Nhóm 06 (ĐT08)
 Mô tả:
     Cài đặt cơ chế phòng thủ cho RSA bằng đệm ngẫu nhiên OAEP (RFC 8017 - SHA-256 + MGF1)
     kết hợp tham số an toàn (e = 65537, khóa >= 2048 bit, modulus riêng biệt).

@@ -1,13 +1,17 @@
 """
 Tệp: tests/test_rsa.py
-Tác giả: Thành viên 5 - Nhóm 06 (ĐT08)
+Tác giả: Phan Van Hop - 3120224064 (TV5, @kurunetwork) - Nhóm 06 (ĐT08)
 Mô tả:
-    Bộ 15 trường hợp kiểm thử (TC01–TC15) cho Đề tài 8 (ĐT08):
+    Bộ 20 trường hợp kiểm thử (TC01–TC20) cho Đề tài 8 (ĐT08):
     - Kiểm thử chuẩn (so khớp hàm chuẩn Python, ví dụ tính tay sách Mark Stamp Ch.4,
       hợp số Carmichael cho Miller-Rabin, 3 kịch bản tấn công trên Textbook RSA).
     - Kiểm thử biên & lỗi (thông điệp rỗng, thông điệp quá lớn m >= n, sai khóa,
       sửa 1 byte bản mã trên Textbook RSA và RSA-OAEP, đầu vào không hợp lệ).
     - Kiểm thử phòng thủ (RSA-OAEP chặn tấn công e = 3 và đảm bảo tính ngẫu nhiên).
+    - TC16–TC20 (TV5 bổ sung): đối chiếu chéo RSA-OAEP với thư viện chuẩn `cryptography`
+      (vector chuẩn: RFC 8017, OAEP SHA-256 + MGF1), kiểm thử hàm *_trace (TV2), kịch bản
+      tấn công thất bại (TV3), Fermat & Pollard p-1 (TV4) và các endpoint HTTP của server.py.
+      TC17–TC19 tự bỏ qua (skip) phần hàm mới của TV2/TV3/TV4 khi các nhánh đó chưa được merge.
 
 Chạy bằng lệnh:
     python -m unittest discover -s tests -v
@@ -15,10 +19,19 @@ Chạy bằng lệnh:
 
 from __future__ import annotations
 
+import json
 import tempfile
+import threading
+import time
 import unittest
+import urllib.error
+import urllib.request
 from pathlib import Path
 
+import src.attacks.common_modulus as common_modulus_module
+import src.attacks.factoring as factoring_module
+import src.attacks.small_e as small_e_module
+import src.math_utils as math_utils_module
 from src.attacks.common_modulus import attack_common_modulus
 from src.attacks.factoring import factor_modulus, fermat_factor, recover_private_key_from_factors
 from src.attacks.small_e import attack_hastad_broadcast, attack_small_e_direct
@@ -35,11 +48,11 @@ from src.rsa_core import (
     load_demo_keypair,
     save_demo_keypair,
 )
-from src.rsa_defense import oaep_decrypt, oaep_encrypt
+from src.rsa_defense import HAS_CRYPTOGRAPHY, oaep_decrypt, oaep_encrypt, verify_with_cryptography_library
 
 
 class TestDT08RSA(unittest.TestCase):
-    """15 trường hợp kiểm thử chuẩn, biên, lỗi và tấn công/phòng thủ."""
+    """20 trường hợp kiểm thử chuẩn, biên, lỗi và tấn công/phòng thủ."""
 
     def test_tc01_mod_exp_matches_python_builtin_pow(self) -> None:
         """TC01 (Chuẩn): Bình phương và nhân khớp 100% với pow(base, exp, mod) của Python."""
@@ -191,6 +204,182 @@ class TestDT08RSA(unittest.TestCase):
             loaded = load_demo_keypair(key_path)
             self.assertEqual(loaded.public_key, kp.public_key)
             self.assertEqual(loaded.private_key, kp.private_key)
+
+    # ------------------------------------------------------------------
+    # TC16–TC20: TV5 (Phan Van Hop - 3120224064) bổ sung
+    # ------------------------------------------------------------------
+
+    @unittest.skipUnless(HAS_CRYPTOGRAPHY, "Cần cài `cryptography` (pip install -r requirements.txt).")
+    def test_tc16_oaep_cross_check_with_cryptography_library(self) -> None:
+        """TC16 (Chuẩn): RSA-OAEP tự cài khớp thư viện chuẩn `cryptography` theo cả hai chiều (RFC 8017)."""
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.asymmetric import padding, rsa
+
+        kp = generate_keypair(bits=1024, e=65537)
+        msg = "Nhóm 06 - ĐT08 - TC16".encode("utf-8")
+
+        # Chiều 1: thư viện chuẩn mã hóa -> OAEP tự cài giải mã.
+        self.assertTrue(verify_with_cryptography_library(msg, kp))
+
+        # Chiều 2: OAEP tự cài mã hóa -> thư viện chuẩn giải mã (dựng khóa bí mật từ p, q, d).
+        pub, priv = kp.public_key, kp.private_key
+        lib_private_key = rsa.RSAPrivateNumbers(
+            p=priv.p,
+            q=priv.q,
+            d=priv.d,
+            dmp1=rsa.rsa_crt_dmp1(priv.d, priv.p),
+            dmq1=rsa.rsa_crt_dmq1(priv.d, priv.q),
+            iqmp=rsa.rsa_crt_iqmp(priv.p, priv.q),
+            public_numbers=rsa.RSAPublicNumbers(e=pub.e, n=pub.n),
+        ).private_key()
+        oaep_sha256 = padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
+        self.assertEqual(lib_private_key.decrypt(oaep_encrypt(msg, pub), oaep_sha256), msg)
+
+    def test_tc17_trace_functions_match_main_functions(self) -> None:
+        """TC17 (Chuẩn): Các hàm *_trace của TV2 trả kết quả khớp hàm chính và có ghi lại từng bước."""
+        mod_exp_trace = getattr(math_utils_module, "mod_exp_trace", None)
+        extended_gcd_trace = getattr(math_utils_module, "extended_gcd_trace", None)
+        miller_rabin_trace = getattr(math_utils_module, "miller_rabin_trace", None)
+        if not any((mod_exp_trace, extended_gcd_trace, miller_rabin_trace)):
+            self.skipTest("Nhánh TV2 (mod_exp_trace / extended_gcd_trace / miller_rabin_trace) chưa được merge.")
+
+        if mod_exp_trace:
+            for base, exp, mod in [(65, 17, 3233), (2790, 2753, 3233), (7, 0, 13), (123456789, 65537, 98765432101)]:
+                with self.subTest(fn="mod_exp_trace", base=base, exp=exp, mod=mod):
+                    result, steps = mod_exp_trace(base, exp, mod)
+                    self.assertEqual(result, mod_exp(base, exp, mod))
+                    self.assertIsInstance(steps, list)
+
+        if extended_gcd_trace:
+            for a, b in [(17, 3120), (240, 46), (65537, 3233)]:
+                with self.subTest(fn="extended_gcd_trace", a=a, b=b):
+                    g, x, y, table = extended_gcd_trace(a, b)
+                    self.assertEqual((g, x, y), extended_gcd(a, b))
+                    self.assertEqual(a * x + b * y, g)
+                    self.assertTrue(table)
+
+        if miller_rabin_trace:
+            # 561, 1105, 1729 là hợp số Carmichael; các số còn lại là số nguyên tố hoặc hợp số thường.
+            for n in [3, 61, 53, 7919, 65537, 561, 1105, 1729, 3233, 10007 * 10009]:
+                with self.subTest(fn="miller_rabin_trace", n=n):
+                    is_prime, rounds = miller_rabin_trace(n)
+                    self.assertEqual(is_prime, is_probable_prime(n))
+                    self.assertIsInstance(rounds, list)
+
+    def test_tc18_attack_failure_scenarios(self) -> None:
+        """TC18 (Tấn công thất bại): e = 3 khi m^3 >= n và common modulus khi gcd(e1, e2) != 1 đều không phá được."""
+        kp = generate_keypair(bits=512, e=3)
+        n = kp.public_key.n
+
+        # Tấn công 1A thất bại: m đủ lớn để m^3 >= n, chỉ gửi cho 1 người nhận -> không lấy căn bậc 3 trực tiếp được.
+        m_large = n - 123456789
+        self.assertGreaterEqual(m_large**3, n)
+        res_small_e = attack_small_e_direct(encrypt_int(m_large, kp.public_key), e=3)
+        self.assertFalse(res_small_e.success)
+
+        # Tấn công 2 thất bại: gcd(e1, e2) = 3 != 1 -> không tồn tại s1, s2 với e1*s1 + e2*s2 = 1.
+        m = 0x4E484F4D3036  # "NHOM06"
+        e1, e2 = 6, 9
+        res_common = attack_common_modulus(n, e1, e2, pow(m, e1, n), pow(m, e2, n))
+        self.assertFalse(res_common.success)
+
+        # Hàm demo của TV3 (nếu nhánh TV3 đã merge) phải chạy trọn vẹn không lỗi.
+        demos = [
+            getattr(small_e_module, "demo_small_e_comparison", None),
+            getattr(common_modulus_module, "demo_common_modulus_edge_cases", None),
+        ]
+        for demo in filter(None, demos):
+            with self.subTest(demo=demo.__name__):
+                demo()
+
+    def test_tc19_fermat_close_primes_and_pollard_p_minus_1(self) -> None:
+        """TC19 (Tấn công 3): Fermat phá nhanh khi p, q gần nhau; Pollard p-1 (TV4) phá khi p-1 trơn."""
+        # Fermat: q là số nguyên tố kế tiếp sau p (|p - q| rất nhỏ).
+        p = generate_prime(32)
+        q = p + 2
+        while not is_probable_prime(q):
+            q += 2
+        t0 = time.perf_counter()
+        factors = fermat_factor(p * q)
+        elapsed = time.perf_counter() - t0
+        self.assertIsNotNone(factors)
+        self.assertEqual(set(factors), {p, q})
+        self.assertLess(elapsed, 0.5)
+
+        demo_fermat = getattr(factoring_module, "demo_fermat_close_primes", None)
+        pollard = getattr(factoring_module, "pollards_p_minus_1", None)
+        if demo_fermat:
+            with self.subTest(fn="demo_fermat_close_primes"):
+                demo_fermat(bits=64)
+        if pollard is None:
+            self.skipTest("Fermat đạt; nhánh TV4 (pollards_p_minus_1) chưa được merge nên chưa kiểm Pollard p-1.")
+
+        # p_smooth - 1 = 30030 * k (mọi thừa số nguyên tố < 10000) -> Pollard p-1 với bound 10000 phải tìm ra.
+        k = 1
+        while not is_probable_prime(30030 * k + 1):
+            k += 1
+        p_smooth = 30030 * k + 1
+        # q_safe = 2r + 1 với r nguyên tố lớn (> 10000) -> q_safe - 1 không trơn.
+        while True:
+            r = generate_prime(24)
+            if is_probable_prime(2 * r + 1):
+                q_safe = 2 * r + 1
+                break
+        n = p_smooth * q_safe
+        out = pollard(n, bound=10000)
+        found = [v for v in (out if isinstance(out, (tuple, list)) else [out]) if isinstance(v, int)]
+        self.assertTrue(any(1 < f < n and n % f == 0 for f in found), f"Pollard p-1 không tìm ra thừa số: {out!r}")
+
+    def test_tc20_http_api_status_codes(self) -> None:
+        """TC20 (API): server.py trả 200 OK với yêu cầu hợp lệ, 400 với tham số/JSON sai, 404 với endpoint lạ."""
+        import server
+
+        httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.DT08RequestHandler)
+        thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+
+        def call(method: str, path: str, body: bytes | None = None) -> tuple[int, dict]:
+            req = urllib.request.Request(base + path, data=body, method=method, headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    raw = resp.read()
+                    status = resp.status
+            except urllib.error.HTTPError as err:
+                raw = err.read()
+                status = err.code
+            try:
+                return status, json.loads(raw.decode("utf-8"))
+            except ValueError:
+                return status, {}
+
+        try:
+            status, _ = call("GET", "/")
+            self.assertEqual(status, 200)
+
+            status, data = call("POST", "/api/rsa/demo", json.dumps({"bits": 256, "plaintext": "TC20"}).encode())
+            self.assertEqual(status, 200)
+            self.assertTrue(data.get("verified"))
+
+            # Khóa 64 bit nằm ngoài khoảng cho phép 128–2048 -> 400.
+            status, data = call("POST", "/api/rsa/demo", json.dumps({"bits": 64}).encode())
+            self.assertEqual(status, 400)
+            self.assertIn("error", data)
+
+            # OAEP yêu cầu khóa >= 1024 bit -> 400.
+            status, _ = call("POST", "/api/defense/oaep", json.dumps({"bits": 512}).encode())
+            self.assertEqual(status, 400)
+
+            # Thân yêu cầu không phải JSON hợp lệ -> 400.
+            status, _ = call("POST", "/api/rsa/demo", b"khong-phai-json")
+            self.assertEqual(status, 400)
+
+            status, _ = call("POST", "/api/khong-ton-tai", b"{}")
+            self.assertEqual(status, 404)
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+            thread.join(timeout=5)
 
 
 if __name__ == "__main__":
