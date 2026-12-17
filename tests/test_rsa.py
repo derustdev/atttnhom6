@@ -9,7 +9,7 @@ Mô tả:
       sửa 1 byte bản mã trên Textbook RSA và RSA-OAEP, đầu vào không hợp lệ).
     - Kiểm thử phòng thủ (RSA-OAEP chặn tấn công e = 3 và đảm bảo tính ngẫu nhiên).
     - TC16–TC20 (TV5 bổ sung): đối chiếu chéo RSA-OAEP với thư viện chuẩn `cryptography`
-      (vector chuẩn: RFC 8017, OAEP SHA-256 + MGF1), kiểm thử hàm *_trace (TV2), kịch bản
+      (OAEP SHA-256 + MGF1 theo RFC 8017; nguồn đối chiếu: thư viện pyca/cryptography), kiểm thử hàm *_trace (TV2), kịch bản
       tấn công thất bại (TV3), Fermat & Pollard p-1 (TV4) và các endpoint HTTP của server.py.
       TC17–TC19 tự bỏ qua (skip) phần hàm mới của TV2/TV3/TV4 khi các nhánh đó chưa được merge.
 
@@ -48,7 +48,14 @@ from src.rsa_core import (
     load_demo_keypair,
     save_demo_keypair,
 )
-from src.rsa_defense import HAS_CRYPTOGRAPHY, oaep_decrypt, oaep_encrypt, verify_with_cryptography_library
+from src.rsa_defense import (
+    _OAEP_DECRYPT_ERROR,
+    HAS_CRYPTOGRAPHY,
+    generate_secure_rsa_keypair,
+    oaep_decrypt,
+    oaep_encrypt,
+    verify_with_cryptography_library,
+)
 
 
 class TestDT08RSA(unittest.TestCase):
@@ -151,9 +158,16 @@ class TestDT08RSA(unittest.TestCase):
         self.assertEqual(f_pair, (1000003, 1000033))
 
     def test_tc10_defense_oaep_blocks_small_e_and_is_randomized(self) -> None:
-        """TC10 (Phòng thủ): RSA-OAEP sinh bản mã khác nhau mỗi lần và chặn tấn công e = 3."""
+        """TC10 (Phòng thủ): Trước phòng thủ tấn công e = 3 thành công; sau khi dùng RSA-OAEP thì thất bại."""
         kp = generate_keypair(bits=1024, e=3)
         msg = b"SHORT_E3"
+
+        # Trước phòng thủ: Textbook RSA cùng khóa, cùng bản rõ -> căn bậc 3 khôi phục được.
+        before = attack_small_e_direct(encrypt_text(msg.decode(), kp.public_key), e=3)
+        self.assertTrue(before.success)
+        self.assertEqual(before.recovered_text, msg.decode())
+
+        # Sau phòng thủ: OAEP ngẫu nhiên hóa và đệm đầy khối -> tấn công thất bại.
         ct1 = oaep_encrypt(msg, kp.public_key)
         ct2 = oaep_encrypt(msg, kp.public_key)
         self.assertNotEqual(ct1, ct2)
@@ -179,13 +193,31 @@ class TestDT08RSA(unittest.TestCase):
         with self.assertRaises(ValueError):
             encrypt_text("A" * 100, kp.public_key)
 
+        # Giới hạn OAEP-SHA256 với khóa 1024 bit: k - 2*hLen - 2 = 128 - 64 - 2 = 62 byte.
+        kp1024 = generate_keypair(bits=1024, e=65537)
+        self.assertEqual(oaep_decrypt(oaep_encrypt(b"x" * 62, kp1024.public_key), kp1024.private_key), b"x" * 62)
+        with self.assertRaises(ValueError):
+            oaep_encrypt(b"x" * 63, kp1024.public_key)
+        # Khóa "an toàn" dưới 1024 bit bị từ chối.
+        with self.assertRaises(ValueError):
+            generate_secure_rsa_keypair(bits=512)
+
     def test_tc13_error_wrong_private_key_fails(self) -> None:
-        """TC13 (Lỗi): Giải mã bằng sai khóa bí mật phải không ra bản rõ gốc / báo lỗi OAEP."""
+        """TC13 (Lỗi): Sai khóa, sai nhãn, bản mã rỗng/thiếu byte đều báo cùng một lỗi OAEP chung."""
         kp1 = generate_keypair(bits=1024, e=65537)
         kp2 = generate_keypair(bits=1024, e=65537)
-        ct = oaep_encrypt(b"Top Secret", kp1.public_key)
-        with self.assertRaises(ValueError):
-            oaep_decrypt(ct, kp2.private_key)
+        ct = oaep_encrypt(b"Top Secret", kp1.public_key, label=b"L1")
+        bad_cases = {
+            "sai_khoa": (ct, kp2.private_key, b"L1"),
+            "sai_nhan": (ct, kp1.private_key, b"L2"),
+            "ban_ma_rong": (b"", kp1.private_key, b"L1"),
+            "thieu_1_byte": (ct[:-1], kp1.private_key, b"L1"),
+        }
+        for name, (c, priv, label) in bad_cases.items():
+            with self.subTest(case=name):
+                with self.assertRaises(ValueError) as ctx:
+                    oaep_decrypt(c, priv, label=label)
+                self.assertEqual(str(ctx.exception), _OAEP_DECRYPT_ERROR)
 
     def test_tc14_error_tamper_one_byte_detected_by_oaep(self) -> None:
         """TC14 (Lỗi): Sửa 1 byte trên bản mã OAEP phải bị phát hiện và từ chối."""

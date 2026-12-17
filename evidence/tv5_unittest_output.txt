@@ -1,0 +1,51 @@
+test_tc01_mod_exp_matches_python_builtin_pow (test_rsa.TestDT08RSA.test_tc01_mod_exp_matches_python_builtin_pow)
+TC01 (Chuẩn): Bình phương và nhân khớp 100% với pow(base, exp, mod) của Python. ... ok
+test_tc02_extended_gcd_and_mod_inverse (test_rsa.TestDT08RSA.test_tc02_extended_gcd_and_mod_inverse)
+TC02 (Chuẩn): Euclid mở rộng & nghịch đảo modulo khớp ví dụ tính tay (p=61, q=53). ... ok
+test_tc03_miller_rabin_primes_and_carmichael_numbers (test_rsa.TestDT08RSA.test_tc03_miller_rabin_primes_and_carmichael_numbers)
+TC03 (Chuẩn): Miller-Rabin nhận đúng số nguyên tố và loại bỏ hợp số Carmichael. ... ok
+test_tc04_generate_prime_exact_bit_length (test_rsa.TestDT08RSA.test_tc04_generate_prime_exact_bit_length)
+TC04 (Chuẩn): Sinh số nguyên tố bằng secrets đạt đúng độ dài bit yêu cầu. ... ok
+test_tc05_textbook_rsa_encrypt_decrypt_roundtrip (test_rsa.TestDT08RSA.test_tc05_textbook_rsa_encrypt_decrypt_roundtrip)
+TC05 (Chuẩn): Sinh khóa 512-bit, mã hóa và giải mã chuỗi UTF-8 khớp bản rõ. ... ok
+test_tc06_attack_small_e3_direct (test_rsa.TestDT08RSA.test_tc06_attack_small_e3_direct)
+TC06 (Tấn công 1A): Phá Textbook RSA với e = 3 khi m^3 < n bằng căn bậc 3. ... ok
+test_tc07_attack_hastad_broadcast_e3 (test_rsa.TestDT08RSA.test_tc07_attack_hastad_broadcast_e3)
+TC07 (Tấn công 1B): Phá Håstad Broadcast Attack bằng CRT khi gửi cùng m cho 3 người (e = 3). ... ok
+test_tc08_attack_common_modulus (test_rsa.TestDT08RSA.test_tc08_attack_common_modulus)
+TC08 (Tấn công 2): Phá Textbook RSA dùng chung modulus n với hai mũ e1, e2 nguyên tố cùng nhau. ... ok
+test_tc09_attack_factoring_short_key_and_fermat (test_rsa.TestDT08RSA.test_tc09_attack_factoring_short_key_and_fermat)
+TC09 (Tấn công 3): Phân tích thừa số khóa 48-bit (Pollard's Rho) và p, q gần nhau (Fermat). ... ok
+test_tc10_defense_oaep_blocks_small_e_and_is_randomized (test_rsa.TestDT08RSA.test_tc10_defense_oaep_blocks_small_e_and_is_randomized)
+TC10 (Phòng thủ): Trước phòng thủ tấn công e = 3 thành công; sau khi dùng RSA-OAEP thì thất bại. ... ok
+test_tc11_edge_empty_message_rejected (test_rsa.TestDT08RSA.test_tc11_edge_empty_message_rejected)
+TC11 (Biên): Thông điệp rỗng phải bị từ chối bằng ValueError. ... ok
+test_tc12_edge_message_too_large_rejected (test_rsa.TestDT08RSA.test_tc12_edge_message_too_large_rejected)
+TC12 (Biên): Thông điệp lớn hơn modulus n (hoặc vượt giới hạn OAEP) phải báo lỗi. ... ok
+test_tc13_error_wrong_private_key_fails (test_rsa.TestDT08RSA.test_tc13_error_wrong_private_key_fails)
+TC13 (Lỗi): Sai khóa, sai nhãn, bản mã rỗng/thiếu byte đều báo cùng một lỗi OAEP chung. ... ok
+test_tc14_error_tamper_one_byte_detected_by_oaep (test_rsa.TestDT08RSA.test_tc14_error_tamper_one_byte_detected_by_oaep)
+TC14 (Lỗi): Sửa 1 byte trên bản mã OAEP phải bị phát hiện và từ chối. ... ok
+test_tc15_save_and_load_demo_keypair_no_hardcode (test_rsa.TestDT08RSA.test_tc15_save_and_load_demo_keypair_no_hardcode)
+TC15 (An toàn): Lưu và nạp khóa demo qua JSON hoạt động chính xác, không hard-code khóa. ... ok
+test_tc16_oaep_cross_check_with_cryptography_library (test_rsa.TestDT08RSA.test_tc16_oaep_cross_check_with_cryptography_library)
+TC16 (Chuẩn): RSA-OAEP tự cài khớp thư viện chuẩn `cryptography` theo cả hai chiều (RFC 8017). ... ok
+test_tc17_trace_functions_match_main_functions (test_rsa.TestDT08RSA.test_tc17_trace_functions_match_main_functions)
+TC17 (Chuẩn): Các hàm *_trace của TV2 trả kết quả khớp hàm chính và có ghi lại từng bước. ... skipped 'Nhánh TV2 (mod_exp_trace / extended_gcd_trace / miller_rabin_trace) chưa được merge.'
+test_tc18_attack_failure_scenarios (test_rsa.TestDT08RSA.test_tc18_attack_failure_scenarios)
+TC18 (Tấn công thất bại): e = 3 khi m^3 >= n và common modulus khi gcd(e1, e2) != 1 đều không phá được. ... ok
+test_tc19_fermat_close_primes_and_pollard_p_minus_1 (test_rsa.TestDT08RSA.test_tc19_fermat_close_primes_and_pollard_p_minus_1)
+TC19 (Tấn công 3): Fermat phá nhanh khi p, q gần nhau; Pollard p-1 (TV4) phá khi p-1 trơn. ... skipped 'Fermat đạt; nhánh TV4 (pollards_p_minus_1) chưa được merge nên chưa kiểm Pollard p-1.'
+test_tc20_http_api_status_codes (test_rsa.TestDT08RSA.test_tc20_http_api_status_codes)
+TC20 (API): server.py trả 200 OK với yêu cầu hợp lệ, 400 với tham số/JSON sai, 404 với endpoint lạ. ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.933s
+
+OK (skipped=2)
+[WebServer] 127.0.0.1 - "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - "POST /api/rsa/demo HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - "POST /api/rsa/demo HTTP/1.1" 400 -
+[WebServer] 127.0.0.1 - "POST /api/defense/oaep HTTP/1.1" 400 -
+[WebServer] 127.0.0.1 - "POST /api/rsa/demo HTTP/1.1" 400 -
+[WebServer] 127.0.0.1 - "POST /api/khong-ton-tai HTTP/1.1" 404 -
