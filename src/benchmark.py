@@ -1,6 +1,9 @@
 """
 Tệp: src/benchmark.py
-Tác giả: Thành viên 4 - Nhóm 06 (ĐT08)
+Tác giả: Lê Văn Mạnh (@let351862-max) - TV4, Nhóm 06 (ĐT08)
+MSSV: 3120224094
+Lớp: 24CNTT1
+So sánh TV4: python -m src.benchmark (ghi riêng vào evidence/tv4/).
 Mô tả:
     Đo thời gian phân tích thừa số modulus RSA theo độ dài khóa từ 32 đến 128 bit,
     lưu số liệu vào `evidence/benchmark_results.csv` và vẽ biểu đồ
@@ -52,22 +55,22 @@ def run_factoring_benchmark(
         print("-" * 76)
 
     for bits in bit_lengths:
-        # Nếu đã vượt timeout 2 mốc liên tiếp với Pollard's Rho, đánh dấu TIMEOUT ngay
+        # Nếu đã vượt timeout 2 mốc liên tiếp với Pollard's Rho, ghi SKIPPED cho các mốc chưa đo
         # để tránh chờ vô ích trên khóa 96–128 bit (độ phức tạp O(2^(bits/4)))
         if method == "pollard_rho" and consecutive_timeouts >= 2:
             row = BenchmarkRow(
                 bits=bits,
-                trials=trials_per_bit,
+                trials=0,
                 succeeded=0,
                 avg_seconds=None,
                 min_seconds=None,
                 max_seconds=None,
-                status=f"TIMEOUT (>{timeout_seconds:.1f}s)",
+                status="SKIPPED",
                 algorithm=method,
             )
             results.append(row)
             if verbose:
-                print(f"{bits:>5} | {'0/' + str(trials_per_bit):>10} | {'N/A':>12} | {'N/A':>12} | {'N/A':>12} | {row.status}")
+                print(f"{bits:>5} | {'0/0':>10} | {'N/A':>12} | {'N/A':>12} | {'N/A':>12} | {row.status}")
             continue
 
         times: List[float] = []
@@ -183,7 +186,7 @@ def plot_benchmark_chart(
 
     measured_bits = [r.bits for r in rows if r.avg_seconds is not None]
     measured_times = [r.avg_seconds for r in rows if r.avg_seconds is not None]
-    timeout_bits = [r.bits for r in rows if r.avg_seconds is None]
+    timeout_bits = [r.bits for r in rows if r.status.startswith("TIMEOUT")]
 
     if not measured_bits:
         return False
@@ -223,6 +226,10 @@ def plot_benchmark_chart(
             zorder=5,
             label="Vượt timeout",
         )
+    skipped = [r.bits for r in rows if r.status == "SKIPPED"]
+    if skipped:
+        ax2.scatter(skipped, [0.04]*len(skipped), transform=ax2.get_xaxis_transform(),
+                    marker="s", color="gray", label="Chưa đo")
     ax2.set_title("Thang logarit (toàn dải 32–128 bit)")
     ax2.set_xlabel("Độ dài khóa n (bit)")
     ax2.set_ylabel("Thời gian (giây, thang log10)")
@@ -253,3 +260,122 @@ def load_benchmark_config(config_path: Path) -> dict:
     if default_cfg["method"] == "sympy" and not HAS_SYMPY:
         default_cfg["method"] = "pollard_rho"
     return default_cfg
+
+
+def _tv4_worker(pipe, method, seconds):
+    """Tách thời gian khởi động Python khỏi thời gian đo trên Windows."""
+    with pipe:
+        pipe.send("ready")
+        while True:
+            n = pipe.recv()
+            if n is None:
+                return
+            result = factor_modulus(n, method=method, timeout_seconds=seconds)
+            ok = (result.success and result.p * result.q == n
+                  and min(result.p, result.q) > 1)
+            pipe.send((ok, result.elapsed_seconds, result.timed_out))
+
+
+def _tv4_trial(n, method, seconds):
+    import multiprocessing as mp
+    ctx = mp.get_context("spawn")
+    parent, child = ctx.Pipe()
+    proc = ctx.Process(target=_tv4_worker, args=(child, method, seconds))
+    proc.start()
+    child.close()
+    try:
+        if not parent.poll(60) or parent.recv() != "ready":
+            raise RuntimeError("Không khởi động được tiến trình đo.")
+        parent.send(n)
+        if not parent.poll(seconds + 0.1):
+            return "TIMEOUT", None
+        ok, elapsed, timed_out = parent.recv()
+        parent.send(None)
+        if timed_out or elapsed > seconds:
+            return "TIMEOUT", None
+        return ("OK", elapsed) if ok else ("FAILED", None)
+    finally:
+        parent.close()
+        proc.join(0.1)
+        if proc.is_alive():
+            proc.terminate()
+            proc.join()
+
+
+def compare_tv4(bits_list, trials, seconds, output):
+    """Mỗi cặp phép đo sử dụng cùng một mẫu tự sinh, không nhận khóa bên ngoài."""
+    if not HAS_SYMPY:
+        raise RuntimeError("Thiếu sympy. Kiểm tra requirements.txt.")
+    if not bits_list or any(b not in range(32, 129, 8) for b in bits_list):
+        raise ValueError("Chọn các mốc 32, 40, ..., 128 bit.")
+    if trials < 1 or seconds <= 0:
+        raise ValueError("Số lần đo và thời gian phải dương.")
+    output.mkdir(parents=True, exist_ok=True)
+    methods = ("pollard_rho", "sympy")
+    rows = []
+    with (output / "trials.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["key_bits", "sample_id", "algorithm", "status", "seconds"])
+        for bits in bits_list:
+            print(f"TV4: {bits} bit", flush=True)
+            samples = {m: [] for m in methods}
+            for i in range(trials):
+                n = generate_keypair(bits=bits).public_key.n
+                for method in methods:
+                    status, elapsed = _tv4_trial(n, method, seconds)
+                    samples[method].append((status, elapsed))
+                    writer.writerow([bits, i + 1, method, status, elapsed])
+                    f.flush()
+            for method, values in samples.items():
+                times = [t for state, t in values if state == "OK"]
+                status = ("OK" if len(times) == trials else "PARTIAL" if times
+                          else "TIMEOUT" if all(v[0] == "TIMEOUT" for v in values)
+                          else "FAILED")
+                rows.append(BenchmarkRow(bits, trials, len(times),
+                    sum(times)/len(times) if times else None,
+                    min(times, default=None), max(times, default=None), status, method))
+    save_benchmark_csv(rows, output / "benchmark_results.csv")
+    _plot_tv4(rows, output / "factoring_time_chart.png", seconds)
+    return rows
+
+
+def _plot_tv4(rows, path, seconds):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(11, 6.5), sharex=True,
+                                    gridspec_kw={"height_ratios": [3, 1.3]})
+    bits = sorted({r.bits for r in rows})
+    for name, label, color, shift in [("pollard_rho", "Pollard Rho", "#1954a5", -1.5),
+                                      ("sympy", "SymPy", "#b64c19", 1.5)]:
+        group = [r for r in rows if r.algorithm == name]
+        x = [r.bits for r in group]
+        top.plot(x, [r.avg_seconds or math.nan for r in group], "o-", label=label, color=color)
+        bottom.bar([b+shift for b in x], [r.succeeded for r in group], width=2.8, color=color)
+    top.axhline(seconds, ls=":", color="#555555", label=f"Giới hạn {seconds:g} giây")
+    top.set_yscale("log")
+    top.set_ylabel("Giây (thang log)")
+    top.set_title("TV4 · Thời gian trung bình của các lần thành công", loc="left")
+    top.legend()
+    bottom.set_ylabel("Số lần thành công")
+    bottom.set_yticks(range(max(r.trials for r in rows)+1))
+    bottom.set_xticks(bits)
+    bottom.set_xlabel("Độ dài mô-đun RSA mẫu (bit)")
+    for ax in (top, bottom):
+        ax.grid(axis="y", alpha=.2)
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    from src.attacks.factoring import demo_fermat_close_primes, pollards_p_minus_1
+    root = Path(__file__).resolve().parents[1]
+    cfg = load_benchmark_config(root / "config/benchmark_config.json")
+    dest = root / "evidence/tv4"
+    dest.mkdir(parents=True, exist_ok=True)
+    demo = {"fermat": demo_fermat_close_primes(), "p_minus_1": {"n": 299, "factor": pollards_p_minus_1(299)}}
+    (dest / "demo.json").write_text(json.dumps(demo, indent=2), encoding="utf-8")
+    print(demo)
+    compare_tv4(cfg["bit_lengths"], cfg["trials_per_bit"], cfg["timeout_seconds"], dest)
+    print(dest)

@@ -1,0 +1,5 @@
+TV4 - Linux sandbox, not a local Windows run
+Python 3.12.16
+matplotlib==3.10.8
+sympy==1.14.0
+cryptography==50.0.0

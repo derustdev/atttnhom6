@@ -1,0 +1,27 @@
+key_bits,trials,succeeded,avg_seconds,min_seconds,max_seconds,status,algorithm,platform
+32,3,3,0.000202,0.000167,0.000245,OK,pollard_rho,Linux 6.18.64 / Python 3.12.16
+32,3,3,0.001371,0.000737,0.002425,OK,sympy,Linux 6.18.64 / Python 3.12.16
+40,3,3,0.000305,0.000122,0.000649,OK,pollard_rho,Linux 6.18.64 / Python 3.12.16
+40,3,3,0.000781,0.000741,0.000851,OK,sympy,Linux 6.18.64 / Python 3.12.16
+48,3,3,0.000713,0.000272,0.001483,OK,pollard_rho,Linux 6.18.64 / Python 3.12.16
+48,3,3,0.003656,0.001216,0.007742,OK,sympy,Linux 6.18.64 / Python 3.12.16
+56,3,3,0.003670,0.002742,0.004142,OK,pollard_rho,Linux 6.18.64 / Python 3.12.16
+56,3,3,0.008382,0.000761,0.019476,OK,sympy,Linux 6.18.64 / Python 3.12.16
+64,3,3,0.026439,0.022482,0.030036,OK,pollard_rho,Linux 6.18.64 / Python 3.12.16
+64,3,3,0.088221,0.000989,0.160160,OK,sympy,Linux 6.18.64 / Python 3.12.16
+72,3,3,0.097164,0.082962,0.110894,OK,pollard_rho,Linux 6.18.64 / Python 3.12.16
+72,3,3,0.265387,0.075249,0.507796,OK,sympy,Linux 6.18.64 / Python 3.12.16
+80,3,3,0.182100,0.162642,0.213872,OK,pollard_rho,Linux 6.18.64 / Python 3.12.16
+80,3,3,0.097136,0.016151,0.148473,OK,sympy,Linux 6.18.64 / Python 3.12.16
+88,3,3,1.261596,1.001762,1.571173,OK,pollard_rho,Linux 6.18.64 / Python 3.12.16
+88,3,3,0.157742,0.104875,0.244497,OK,sympy,Linux 6.18.64 / Python 3.12.16
+96,3,2,3.951698,3.076000,4.827395,PARTIAL,pollard_rho,Linux 6.18.64 / Python 3.12.16
+96,3,3,0.281711,0.209295,0.410678,OK,sympy,Linux 6.18.64 / Python 3.12.16
+104,3,0,,,,TIMEOUT,pollard_rho,Linux 6.18.64 / Python 3.12.16
+104,3,3,0.625299,0.326972,1.100171,OK,sympy,Linux 6.18.64 / Python 3.12.16
+112,3,0,,,,TIMEOUT,pollard_rho,Linux 6.18.64 / Python 3.12.16
+112,3,3,0.778912,0.603666,0.983496,OK,sympy,Linux 6.18.64 / Python 3.12.16
+120,3,0,,,,TIMEOUT,pollard_rho,Linux 6.18.64 / Python 3.12.16
+120,3,3,1.282007,0.426928,2.533393,OK,sympy,Linux 6.18.64 / Python 3.12.16
+128,3,0,,,,TIMEOUT,pollard_rho,Linux 6.18.64 / Python 3.12.16
+128,3,3,1.226750,0.576341,1.828103,OK,sympy,Linux 6.18.64 / Python 3.12.16
