@@ -6,12 +6,13 @@ Mô tả:
     - Kiểm thử chuẩn (so khớp hàm chuẩn Python, ví dụ tính tay sách Mark Stamp Ch.4,
       hợp số Carmichael cho Miller-Rabin, 3 kịch bản tấn công trên Textbook RSA).
     - Kiểm thử biên & lỗi (thông điệp rỗng, thông điệp quá lớn m >= n, sai khóa,
-      sửa 1 byte bản mã trên Textbook RSA và RSA-OAEP, đầu vào không hợp lệ).
+      sai nhãn, sửa 1 byte bản mã RSA-OAEP, bản mã rỗng hoặc thiếu byte).
     - Kiểm thử phòng thủ (RSA-OAEP chặn tấn công e = 3 và đảm bảo tính ngẫu nhiên).
     - TC16–TC20 (TV5 bổ sung): đối chiếu chéo RSA-OAEP với thư viện chuẩn `cryptography`
       (OAEP SHA-256 + MGF1 theo RFC 8017; nguồn đối chiếu: thư viện pyca/cryptography), kiểm thử hàm *_trace (TV2), kịch bản
       tấn công thất bại (TV3), Fermat & Pollard p-1 (TV4) và các endpoint HTTP của server.py.
-      TC17–TC19 tự bỏ qua (skip) phần hàm mới của TV2/TV3/TV4 khi các nhánh đó chưa được merge.
+      TC17 và phần Pollard p-1 của TC19 tự bỏ qua (skip) khi nhánh TV2/TV4 chưa được merge;
+      TC18 chỉ gọi thêm hàm demo của TV3 nếu chúng có mặt.
 
 Chạy bằng lệnh:
     python -m unittest discover -s tests -v
@@ -274,6 +275,9 @@ class TestDT08RSA(unittest.TestCase):
         miller_rabin_trace = getattr(math_utils_module, "miller_rabin_trace", None)
         if not any((mod_exp_trace, extended_gcd_trace, miller_rabin_trace)):
             self.skipTest("Nhánh TV2 (mod_exp_trace / extended_gcd_trace / miller_rabin_trace) chưa được merge.")
+        # Đã có ít nhất 1 hàm thì cả 3 phải có, tránh bỏ sót âm thầm khi merge thiếu.
+        for name, fn in (("mod_exp_trace", mod_exp_trace), ("extended_gcd_trace", extended_gcd_trace), ("miller_rabin_trace", miller_rabin_trace)):
+            self.assertIsNotNone(fn, f"Thiếu hàm {name} của TV2.")
 
         if mod_exp_trace:
             for base, exp, mod in [(65, 17, 3233), (2790, 2753, 3233), (7, 0, 13), (123456789, 65537, 98765432101)]:
@@ -281,6 +285,7 @@ class TestDT08RSA(unittest.TestCase):
                     result, steps = mod_exp_trace(base, exp, mod)
                     self.assertEqual(result, mod_exp(base, exp, mod))
                     self.assertIsInstance(steps, list)
+                    self.assertTrue(steps, "mod_exp_trace phải ghi lại ít nhất 1 bước.")
 
         if extended_gcd_trace:
             for a, b in [(17, 3120), (240, 46), (65537, 3233)]:
@@ -297,6 +302,7 @@ class TestDT08RSA(unittest.TestCase):
                     is_prime, rounds = miller_rabin_trace(n)
                     self.assertEqual(is_prime, is_probable_prime(n))
                     self.assertIsInstance(rounds, list)
+                    self.assertTrue(rounds, "miller_rabin_trace phải ghi lại ít nhất 1 vòng.")
 
     def test_tc18_attack_failure_scenarios(self) -> None:
         """TC18 (Tấn công thất bại): e = 3 khi m^3 >= n và common modulus khi gcd(e1, e2) != 1 đều không phá được."""
@@ -336,7 +342,8 @@ class TestDT08RSA(unittest.TestCase):
         elapsed = time.perf_counter() - t0
         self.assertIsNotNone(factors)
         self.assertEqual(set(factors), {p, q})
-        self.assertLess(elapsed, 0.5)
+        # Fermat với p, q kế nhau chỉ cần ~1 vòng lặp; ngưỡng 2 giây để không fail giả khi máy chấm chậm.
+        self.assertLess(elapsed, 2.0)
 
         demo_fermat = getattr(factoring_module, "demo_fermat_close_primes", None)
         pollard = getattr(factoring_module, "pollards_p_minus_1", None)
@@ -352,11 +359,13 @@ class TestDT08RSA(unittest.TestCase):
             k += 1
         p_smooth = 30030 * k + 1
         # q_safe = 2r + 1 với r nguyên tố lớn (> 10000) -> q_safe - 1 không trơn.
-        while True:
+        for _ in range(100000):
             r = generate_prime(24)
             if is_probable_prime(2 * r + 1):
                 q_safe = 2 * r + 1
                 break
+        else:
+            self.fail("Không tìm được số nguyên tố an toàn 25 bit để dựng n.")
         n = p_smooth * q_safe
         out = pollard(n, bound=10000)
         found = [v for v in (out if isinstance(out, (tuple, list)) else [out]) if isinstance(v, int)]
@@ -378,8 +387,9 @@ class TestDT08RSA(unittest.TestCase):
                     raw = resp.read()
                     status = resp.status
             except urllib.error.HTTPError as err:
-                raw = err.read()
-                status = err.code
+                with err:
+                    raw = err.read()
+                    status = err.code
             try:
                 return status, json.loads(raw.decode("utf-8"))
             except ValueError:

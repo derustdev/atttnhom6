@@ -156,7 +156,7 @@ def generate_secure_rsa_keypair(bits: int = 2048) -> RSAKeyPair:
 
 
 def demo_oaep_defense(plaintext: str = "ATTACK_AT_DAWN", key_bits: int = 1024) -> Tuple[bytes, bytes, str]:
-    """Minh họa RSA-OAEP: cùng 1 bản rõ mã hóa 2 lần ra 2 bản mã khác nhau, cả hai giải mã đúng."""
+    """Minh họa RSA-OAEP: cùng 1 bản rõ mã hóa 2 lần ra 2 bản mã khác nhau; giải mã ct1 để kiểm tra."""
     keypair = generate_keypair(bits=key_bits, e=65537)
     raw = plaintext.encode("utf-8")
     ct1 = oaep_encrypt(raw, keypair.public_key)

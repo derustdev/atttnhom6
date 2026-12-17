@@ -40,7 +40,7 @@ test_tc20_http_api_status_codes (test_rsa.TestDT08RSA.test_tc20_http_api_status_
 TC20 (API): server.py trả 200 OK với yêu cầu hợp lệ, 400 với tham số/JSON sai, 404 với endpoint lạ. ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 2.933s
+Ran 20 tests in 4.326s
 
 OK (skipped=2)
 [WebServer] 127.0.0.1 - "GET / HTTP/1.1" 200 -
