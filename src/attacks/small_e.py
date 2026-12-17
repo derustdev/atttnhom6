@@ -1,6 +1,6 @@
 """
 Tệp: src/attacks/small_e.py
-Tác giả: Thành viên 3 - Nhóm 06 (ĐT08)
+Tác giả: Nguyễn Quốc Tín- MSSV: 3120224145 - Nhóm 06 (ĐT08)
 Mô tả:
     Tấn công 1 trên Textbook RSA: Số mũ công khai nhỏ (e = 3).
     Bao gồm 2 kịch bản:
@@ -118,3 +118,118 @@ def attack_hastad_broadcast(
         method="Hastad Broadcast (CRT)",
         detail=f"Khôi phục thành công bản rõ từ {e} bản mã bằng Định lý số dư Trung Hoa + căn bậc {e}.",
     )
+def demo_small_e_comparison():
+    """So sánh 3 kịch bản Small-e trên dữ liệu demo."""
+    e = 3
+
+    public_keys = [
+        RSAPublicKey(n=55, e=e),
+        RSAPublicKey(n=391, e=e),
+        RSAPublicKey(n=1189, e=e),
+    ]
+
+    print("=" * 60)
+    print("TV3 - DEMO SMALL-E COMPARISON")
+    print("=" * 60)
+
+    # Kịch bản 1: m^3 < n
+    m1 = 3
+    n = public_keys[0].n
+    c1 = pow(m1, e, n)
+
+    result1 = attack_small_e_direct(c1, e)
+
+    print("\n[1] SMALL-E TRUC TIEP")
+    print("m =", m1)
+    print("n =", n)
+    print("m^3 =", m1 ** e)
+    print("Ciphertext =", c1)
+    print("Success =", result1.success)
+    print("Recovered =", result1.recovered_int)
+
+    # Kịch bản 2: m^3 >= n, một người nhận
+    m2 = 20
+    c2 = pow(m2, e, n)
+
+    result2 = attack_small_e_direct(c2, e)
+
+    print("\n[2] MOT NGUOI NHAN - DOI CHUNG")
+    print("m =", m2)
+    print("n =", n)
+    print("m^3 =", m2 ** e)
+    print("Ciphertext =", c2)
+    print("Success =", result2.success)
+    print("Recovered =", result2.recovered_int)
+
+    # Kịch bản 3: Håstad Broadcast
+    ciphertexts = [
+        pow(m2, e, key.n)
+        for key in public_keys
+    ]
+
+    result3 = attack_hastad_broadcast(
+        ciphertexts, public_keys, e
+    )
+
+    print("\n[3] HASTAD BROADCAST")
+    print("m =", m2)
+    print("Moduli =", [key.n for key in public_keys])
+    print("Ciphertexts =", ciphertexts)
+
+    # Hien thi chi tiet CRT tren du lieu demo
+    moduli = [key.n for key in public_keys]
+
+    N = 1
+    for modulus in moduli:
+        N *= modulus
+
+    print("\n--- CHI TIET CAC BUOC CRT ---")
+    print("N =", N)
+
+    total = 0
+
+    for i, (c, modulus) in enumerate(
+        zip(ciphertexts, moduli), start=1
+    ):
+        Ni = N // modulus
+        inverse = mod_inverse(Ni, modulus)
+        term = c * Ni * inverse
+
+        print(f"\nNguoi nhan {i}:")
+        print("n_i =", modulus)
+        print("c_i =", c)
+        print("N_i =", Ni)
+        print("Nghich dao modulo =", inverse)
+        print("Thanh phan CRT =", term)
+
+        total += term
+
+    combined = total % N
+    root, exact = integer_nth_root(combined, e)
+
+    print("\nTong CRT =", total)
+    print("CRT mod N =", combined)
+    print("Can bac 3 =", root)
+    print("Can nguyen chinh xac =", exact)
+
+    print("Success =", result3.success)
+    print("Recovered =", result3.recovered_int)
+
+    print("\n" + "=" * 60)
+
+    passed = (
+        result1.success
+        and result1.recovered_int == m1
+        and not result2.success
+        and result3.success
+        and result3.recovered_int == m2
+    )
+
+    print("COMPARISON:", "PASS" if passed else "FAIL")
+
+    return {
+        "direct_success": result1,
+        "direct_failure": result2,
+        "broadcast_success": result3,
+        "passed": passed,
+    }

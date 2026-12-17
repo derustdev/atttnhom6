@@ -1,0 +1,5 @@
+﻿OS: Windows-11-10.0.26300-SP0
+Python: 3.14.7
+Matplotlib: 3.11.2
+Cryptography: 51.0.1
+SymPy: 1.14.0
