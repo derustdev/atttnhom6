@@ -1,6 +1,8 @@
 """
 Tệp: src/attacks/factoring.py
-Tác giả: Thành viên 4 - Nhóm 06 (ĐT08)
+Tác giả: Lê Văn Mạnh (@let351862-max) - TV4, Nhóm 06 (ĐT08)
+MSSV: 3120224094
+Lớp: 24CNTT1
 Mô tả:
     Tấn công 3 trên Textbook RSA: Phân tích thừa số khóa ngắn (Factoring Attack).
     Cài đặt từ đầu các thuật toán:
@@ -222,3 +224,38 @@ def recover_private_key_from_factors(public_key: RSAPublicKey, p: int, q: int) -
     phi = (p - 1) * (q - 1)
     d = mod_inverse(public_key.e, phi)
     return RSAPrivateKey(n=public_key.n, d=d, p=p, q=q)
+
+
+def pollards_p_minus_1(n: int, bound: int = 10000) -> Optional[int]:
+    """TV4: Pollard p-1 cơ bản cho số nhỏ trong bài tập. Trả một ước hoặc None."""
+    if not 4 <= n < 2**128 or not 2 <= bound <= 10000:
+        raise ValueError("Yêu cầu 4 <= n < 2^128, B từ 2 đến 10000.")
+    if n % 2 == 0:
+        return 2
+    a = 2
+    for k in range(2, bound + 1):
+        a = pow(a, k, n)
+        d = gcd(a - 1, n)
+        if d > 1:
+            return d if d < n else None
+    return None
+
+
+def demo_fermat_close_primes(bits: int = 64) -> dict:
+    """TV4: chỉ đo Fermat trên cặp nguyên tố mẫu tự sinh."""
+    from src.math_utils import generate_prime
+    if bits % 2 or not 16 <= bits <= 64:
+        raise ValueError("Chọn số bit chẵn từ 16 đến 64.")
+    while True:
+        p = generate_prime(bits // 2)
+        q = p + 2
+        while not is_probable_prime(q):
+            q += 2
+        n = p * q
+        if n.bit_length() == bits and q.bit_length() == bits // 2:
+            break
+    start = time.perf_counter()
+    pair = fermat_factor(n)
+    elapsed = time.perf_counter() - start
+    return dict(bits=bits, p=p, q=q, n=n, success=pair == (p, q),
+                elapsed_seconds=elapsed, under_10ms=elapsed < 0.01)
