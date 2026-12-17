@@ -1,9 +1,9 @@
 """
 Tệp: src/rsa_defense.py
-Tác giả: Thành viên 5 - Nhóm 06 (ĐT08)
+Tác giả: Phan Van Hop - 3120224064 (TV5, @kurunetwork) - Nhóm 06 (ĐT08)
 Mô tả:
     Cài đặt cơ chế phòng thủ cho RSA bằng đệm ngẫu nhiên OAEP (RFC 8017 - SHA-256 + MGF1)
-    kết hợp tham số an toàn (e = 65537, khóa >= 2048 bit, modulus riêng biệt).
+    kết hợp tham số an toàn (e = 65537, khóa tối thiểu 1024 bit - khuyến nghị >= 2048 bit, modulus riêng biệt).
     - Tự động sử dụng thư viện chuẩn `cryptography` nếu có sẵn trong môi trường.
     - Đồng thời cung cấp bản cài đặt RSA-OAEP (SHA-256) chuẩn RFC 8017 bằng thư viện chuẩn
       Python (`hashlib`, `secrets`, `hmac.compare_digest`) để đối chiếu và đảm bảo chạy được
@@ -149,14 +149,14 @@ def oaep_decrypt(ciphertext: bytes, private_key: RSAPrivateKey, label: bytes = b
 
 
 def generate_secure_rsa_keypair(bits: int = 2048) -> RSAKeyPair:
-    """Sinh cặp khóa RSA đạt khuyến nghị an toàn (bits >= 2048, e = 65537)."""
+    """Sinh cặp khóa RSA với e = 65537; từ chối khóa < 1024 bit (khuyến nghị thực tế >= 2048 bit)."""
     if bits < 1024:
         raise ValueError("Khóa RSA an toàn cần tối thiểu 1024 bit (khuyến nghị >= 2048 bit).")
     return generate_keypair(bits=bits, e=65537)
 
 
 def demo_oaep_defense(plaintext: str = "ATTACK_AT_DAWN", key_bits: int = 1024) -> Tuple[bytes, bytes, str]:
-    """Minh họa RSA-OAEP: cùng 1 bản rõ mã hóa 2 lần ra 2 bản mã khác nhau và phát hiện sửa 1 byte."""
+    """Minh họa RSA-OAEP: cùng 1 bản rõ mã hóa 2 lần ra 2 bản mã khác nhau; giải mã ct1 để kiểm tra."""
     keypair = generate_keypair(bits=key_bits, e=65537)
     raw = plaintext.encode("utf-8")
     ct1 = oaep_encrypt(raw, keypair.public_key)
