@@ -201,3 +201,22 @@ def load_demo_keypair(filepath: Path) -> RSAKeyPair:
         q=int(data["private_key"]["q"]),
     )
     return RSAKeyPair(public_key=pub, private_key=priv)
+
+
+def validate_rsa_params(bits: int, e: int) -> list[str]:
+    """Trả danh sách cảnh báo; ValueError cho tham số không hợp lệ.
+
+    Không chặn các tham số yếu nhưng hợp lệ, để nhóm vẫn mô phỏng tấn công.
+    Một danh sách rỗng không bảo đảm RSA an toàn trong thực tế.
+    """
+    if not isinstance(bits, int) or isinstance(bits, bool) or bits < 16:
+        raise ValueError("Độ dài khóa RSA phải là số nguyên từ 16 bit trở lên.")
+    if not isinstance(e, int) or isinstance(e, bool) or e < 3 or e % 2 == 0:
+        raise ValueError("Số mũ công khai e phải là số nguyên lẻ >= 3.")
+
+    warnings = []
+    if bits < 1024:
+        warnings.append("Khóa RSA dưới 1024 bit: yếu, chỉ dùng minh họa học thuật.")
+    if e == 3:
+        warnings.append("e=3: Textbook RSA có thể gặp tấn công số mũ công khai nhỏ.")
+    return warnings
