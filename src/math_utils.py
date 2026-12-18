@@ -226,3 +226,116 @@ def integer_sqrt(value: int) -> int:
         raise ValueError("Không thể tính căn bậc hai của số âm.")
     root, _ = integer_nth_root(value, 2)
     return root
+
+
+def mod_exp_trace(base: int, exponent: int, modulus: int) -> tuple[int, list[dict]]:
+    """Bình phương và nhân, duyệt bit từ phải sang trái (LSB trước)."""
+    if modulus <= 0:
+        raise ValueError("Modulo phải là số nguyên dương.")
+    if exponent < 0:
+        raise ValueError("Số mũ phải không âm.")
+
+    result = 1 % modulus
+    current_base = base % modulus
+    exp = exponent
+    steps = []
+    if exp == 0 or modulus == 1:
+        steps.append({
+            "step": 0, "bit": None, "exponent_before": exp,
+            "base_before": current_base, "result_before": result,
+            "result_after": result, "base_after": current_base,
+            "exponent_after": exp, "note": "Trường hợp biên"
+        })
+        return result, steps
+
+    while exp > 0:
+        bit = exp & 1
+        before = result
+        base_before = current_base
+        if bit:
+            result = (result * current_base) % modulus
+        current_base = (current_base * current_base) % modulus
+        steps.append({
+            "step": len(steps) + 1, "bit": bit, "exponent_before": exp,
+            "base_before": base_before, "result_before": before,
+            "result_after": result, "base_after": current_base,
+            "exponent_after": exp >> 1,
+            "note": "Nhân rồi bình phương" if bit else "Chỉ bình phương"
+        })
+        exp >>= 1
+
+    return result, steps
+
+def extended_gcd_trace(a: int, b: int) -> tuple[int, int, int, list[dict]]:
+    """Trả (g, x, y, bảng bước) sao cho a*x + b*y = g >= 0."""
+    old_r, r = a, b
+    old_s, s = 1, 0
+    old_t, t = 0, 1
+    table = [{
+        "step": 0, "quotient": None, "old_r": old_r, "r": r,
+        "old_s": old_s, "s": s, "old_t": old_t, "t": t,
+        "note": "Khởi tạo"
+    }]
+    while r != 0:
+        quotient = old_r // r
+        old_r, r = r, old_r - quotient * r
+        old_s, s = s, old_s - quotient * s
+        old_t, t = t, old_t - quotient * t
+        table.append({
+            "step": len(table), "quotient": quotient, "old_r": old_r, "r": r,
+            "old_s": old_s, "s": s, "old_t": old_t, "t": t,
+            "note": "Cập nhật bộ ba Euclid; r = a*s + b*t"
+        })
+    if old_r < 0:
+        old_r, old_s, old_t = -old_r, -old_s, -old_t
+        table.append({
+            "step": len(table), "quotient": None, "old_r": old_r, "r": 0,
+            "old_s": old_s, "s": s, "old_t": old_t, "t": t,
+            "note": "Chuẩn hóa dấu của GCD"
+        })
+    return old_r, old_s, old_t, table
+
+def miller_rabin_trace(n: int, bases: tuple[int, ...] = (2, 3, 5)) -> tuple[bool, list[dict]]:
+    """Miller-Rabin minh họa với cơ số cố định; True nghĩa là có khả năng nguyên tố.
+
+    Không dùng kết quả cơ số cố định này thay cho is_probable_prime khi sinh khóa.
+    """
+    checks = []
+    if n < 2:
+        return False, [{"step": 0, "n": n, "passed": False, "note": "n < 2"}]
+    if n in (2, 3):
+        return True, [{"step": 0, "n": n, "passed": True, "note": "Số nguyên tố nhỏ"}]
+    if n % 2 == 0:
+        return False, [{"step": 0, "n": n, "passed": False, "note": "Số chẵn lớn hơn 2"}]
+    if not bases or any(not isinstance(a, int) or isinstance(a, bool) for a in bases):
+        raise ValueError("Cần cung cấp ít nhất một cơ số nguyên.")
+
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    valid_bases = [a for a in bases if 2 <= a <= n - 2]
+    if not valid_bases:
+        raise ValueError("Không có cơ số hợp lệ trong khoảng [2, n - 2].")
+
+    for a in valid_bases:
+        x = mod_exp(a, d, n)
+        values = [x]
+        passed = x in (1, n - 1)
+        if not passed:
+            for _ in range(s - 1):
+                x = mod_exp(x, 2, n)
+                values.append(x)
+                if x == n - 1:
+                    passed = True
+                    break
+                if x == 1:
+                    break
+        checks.append({
+            "step": len(checks) + 1, "n": n, "base": a, "s": s, "d": d,
+            "x_values": values, "passed": passed,
+            "note": "Qua vòng kiểm tra" if passed else "Phát hiện hợp số"
+        })
+        if not passed:
+            return False, checks
+    return True, checks
