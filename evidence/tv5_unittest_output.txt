@@ -33,19 +33,132 @@ TC16 (Chuẩn): RSA-OAEP tự cài khớp thư viện chuẩn `cryptography` the
 test_tc17_trace_functions_match_main_functions (test_rsa.TestDT08RSA.test_tc17_trace_functions_match_main_functions)
 TC17 (Chuẩn): Các hàm *_trace của TV2 trả kết quả khớp hàm chính và có ghi lại từng bước. ... skipped 'Nhánh TV2 (mod_exp_trace / extended_gcd_trace / miller_rabin_trace) chưa được merge.'
 test_tc18_attack_failure_scenarios (test_rsa.TestDT08RSA.test_tc18_attack_failure_scenarios)
-TC18 (Tấn công thất bại): e = 3 khi m^3 >= n và common modulus khi gcd(e1, e2) != 1 đều không phá được. ... ok
+TC18 (Tấn công thất bại): e = 3 khi m^3 >= n và common modulus khi gcd(e1, e2) != 1 đều không phá được. ... ============================================================
+TV3 - DEMO SMALL-E COMPARISON
+============================================================
+
+[1] SMALL-E TRUC TIEP
+m = 3
+n = 55
+m^3 = 27
+Ciphertext = 27
+Success = True
+Recovered = 3
+
+[2] MOT NGUOI NHAN - DOI CHUNG
+m = 20
+n = 55
+m^3 = 8000
+Ciphertext = 25
+Success = False
+Recovered = None
+
+[3] HASTAD BROADCAST
+m = 20
+Moduli = [55, 391, 1189]
+Ciphertexts = [25, 180, 866]
+
+--- CHI TIET CAC BUOC CRT ---
+N = 25569445
+
+Nguoi nhan 1:
+n_i = 55
+c_i = 25
+N_i = 464899
+Nghich dao modulo = 24
+Thanh phan CRT = 278939400
+
+Nguoi nhan 2:
+n_i = 391
+c_i = 180
+N_i = 65395
+Nghich dao modulo = 4
+Thanh phan CRT = 47084400
+
+Nguoi nhan 3:
+n_i = 1189
+c_i = 866
+N_i = 21505
+Nghich dao modulo = 658
+Thanh phan CRT = 12254151140
+
+Tong CRT = 12580174940
+CRT mod N = 8000
+Can bac 3 = 20
+Can nguyen chinh xac = True
+Success = True
+Recovered = 20
+
+============================================================
+COMPARISON: PASS
+============================================================
+TV3 - DEMO COMMON MODULUS EDGE CASES
+============================================================
+
+[1] COMMON MODULUS - THANH CONG
+n = 55
+m = 7
+e1 = 3
+e2 = 7
+c1 = 13
+c2 = 28
+
+--- CAC BUOC EUCLID ---
+7 = 3 * 2 + 1
+3 = 1 * 3 + 0
+
+--- HE SO BEZOUT ---
+GCD = 1
+s1 = -2
+s2 = 1
+Kiem tra Bezout = 1
+
+--- XU LY SO MU AM ---
+Nghich dao c1 = 17
+Part 1 = 14
+Part 2 = 28
+Ket qua modulo = 7
+Success = True
+Recovered = 7
+
+[2] COMMON MODULUS - DOI CHUNG
+n = 55
+m = 7
+e1 = 3
+e2 = 9
+c1 = 13
+c2 = 52
+GCD = 3
+s1 = 1
+s2 = 0
+Kiem tra Bezout = 3
+Success = False
+Recovered = None
+Detail = Không thể tấn công vì gcd(e1, e2) = 3 != 1.
+
+============================================================
+COMPARISON: PASS
+ok
 test_tc19_fermat_close_primes_and_pollard_p_minus_1 (test_rsa.TestDT08RSA.test_tc19_fermat_close_primes_and_pollard_p_minus_1)
-TC19 (Tấn công 3): Fermat phá nhanh khi p, q gần nhau; Pollard p-1 (TV4) phá khi p-1 trơn. ... skipped 'Fermat đạt; nhánh TV4 (pollards_p_minus_1) chưa được merge nên chưa kiểm Pollard p-1.'
+TC19 (Tấn công 3): Fermat phá nhanh khi p, q gần nhau; Pollard p-1 (TV4) phá khi p-1 trơn. ... ok
 test_tc20_http_api_status_codes (test_rsa.TestDT08RSA.test_tc20_http_api_status_codes)
-TC20 (API): server.py trả 200 OK với yêu cầu hợp lệ, 400 với tham số/JSON sai, 404 với endpoint lạ. ... ok
-
-----------------------------------------------------------------------
-Ran 20 tests in 4.326s
-
-OK (skipped=2)
-[WebServer] 127.0.0.1 - "GET / HTTP/1.1" 200 -
+TC20 (API): server.py trả 200 OK với yêu cầu hợp lệ, 400 với tham số/JSON sai, 404 với endpoint lạ. ... [WebServer] 127.0.0.1 - "GET / HTTP/1.1" 200 -
 [WebServer] 127.0.0.1 - "POST /api/rsa/demo HTTP/1.1" 200 -
 [WebServer] 127.0.0.1 - "POST /api/rsa/demo HTTP/1.1" 400 -
 [WebServer] 127.0.0.1 - "POST /api/defense/oaep HTTP/1.1" 400 -
 [WebServer] 127.0.0.1 - "POST /api/rsa/demo HTTP/1.1" 400 -
 [WebServer] 127.0.0.1 - "POST /api/khong-ton-tai HTTP/1.1" 404 -
+ok
+test_even (test_tv4.TestTV4.test_even) ... ok
+test_fermat (test_tv4.TestTV4.test_fermat) ... ok
+test_limits (test_tv4.TestTV4.test_limits) ... ok
+test_paired_samples_and_csv (test_tv4.TestTV4.test_paired_samples_and_csv) ... TV4: 32 bit
+ok
+test_prime (test_tv4.TestTV4.test_prime) ... ok
+test_skipped (test_tv4.TestTV4.test_skipped) ... ok
+test_small_factor (test_tv4.TestTV4.test_small_factor) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 2.994s
+
+OK (skipped=1)
