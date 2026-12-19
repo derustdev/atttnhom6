@@ -1,0 +1,12 @@
+test_euclid_signed_zero (__main__.TestTV2.test_euclid_signed_zero) ... ok
+test_miller_rabin_edges (__main__.TestTV2.test_miller_rabin_edges) ... ok
+test_mod_exp_edges (__main__.TestTV2.test_mod_exp_edges) ... ok
+test_rsa_hand_example (__main__.TestTV2.test_rsa_hand_example) ... ok
+test_tc17_trace_functions_match_main_functions (__main__.TestTV2.test_tc17_trace_functions_match_main_functions)
+TC17 (Chuẩn): Các hàm *_trace của TV2 trả kết quả khớp hàm chính và có ghi lại từng bước. ... ok
+test_warnings (__main__.TestTV2.test_warnings) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
