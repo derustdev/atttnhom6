@@ -326,11 +326,11 @@
       <article id="ch-05" class="chapter">
         <header class="chapter-head">
           <span class="chapter-index">CHƯƠNG 05 / THỰC NGHIỆM &amp; KIỂM THỬ</span>
-          <h2>Thời gian phân tích 32–128 bit &amp; Bộ 15 Ca kiểm thử</h2>
+          <h2>Thời gian phân tích 32–128 bit &amp; Bộ 27 Ca kiểm thử</h2>
           <p class="chapter-intro">
             Dữ liệu thực nghiệm ghi nhận tốc độ tăng trưởng theo hàm mũ <code>O(2^(b/4))</code> của
-            Pollard's Rho khi độ dài khóa tăng từ 32 lên 128 bit, kèm kiểm chứng tự động toàn bộ
-            <code>tests/test_rsa.py</code>.
+            Pollard's Rho và đối chiếu với <code>sympy</code> trên toàn dải 32–128 bit, kèm kiểm chứng
+            tự động toàn bộ <code>tests/</code>.
           </p>
         </header>
 
@@ -367,9 +367,9 @@
           <div class="section-bar">
             <div>
               <span class="mono-tag">5.2</span>
-              <h3 class="inline-title">Bộ kiểm thử tự động (<code>tests/test_rsa.py</code>)</h3>
+              <h3 class="inline-title">Bộ kiểm thử tự động (<code>tests/</code> — 27 Ca kiểm thử)</h3>
             </div>
-            <button id="btn-run-tests" class="btn-accent btn-sm">Chạy 15 Test Cases</button>
+            <button id="btn-run-tests" class="btn-accent btn-sm">Chạy 27 Test Cases</button>
           </div>
           <div id="out-tests" class="output-panel hidden"></div>
         </section>

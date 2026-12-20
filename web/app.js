@@ -117,14 +117,20 @@ document.getElementById("form-hand").addEventListener("submit", async (e) => {
       e: Number(document.getElementById("hand-e").value),
       m: Number(document.getElementById("hand-m").value),
     });
+    const tracePreview = Array.isArray(d.enc_steps)
+      ? d.enc_steps
+          .map((s) => `B${s.step}(bit=${s.bit}): kq=${s.result_after}`)
+          .join(" → ")
+      : "";
     renderPanel(
       out,
       d.verified ? "KIỂM CHỨNG TÍNH TAY KHỚP" : "SAI LỆCH",
       `n = ${d.n}`,
       [
         ["Modulus & φ(n)", `n = ${d.p} × ${d.q} = <code>${d.n}</code> · φ(n) = <code>${d.phi}</code>`],
-        ["Khóa bí mật d", `d = ${d.e}⁻¹ mod ${d.phi} = <code>${d.d}</code>`],
+        ["Khóa bí mật d", `d = ${d.e}⁻¹ mod ${d.phi} = <code>${d.d}</code> (${d.gcd_steps_count || 0} bước Euclid)`],
         ["Mã hóa", `c = ${d.m}<sup>${d.e}</sup> mod ${d.n} = <code>${d.c}</code>`],
+        ["Vết Bình phương & Nhân", `<code>${escapeHtml(tracePreview)}</code>`],
         ["Giải mã", `m' = ${d.c}<sup>${d.d}</sup> mod ${d.n} = <code>${d.m_decrypted}</code>`],
       ],
       "ok"
@@ -320,11 +326,12 @@ document.getElementById("btn-run-tests").addEventListener("click", async (e) => 
       )
       .join("");
 
+    const skipNote = d.skipped ? ` (${d.skipped} SKIP)` : "";
     out.classList.remove("hidden", "state-ok", "state-alert");
     out.classList.add(d.failed === 0 ? "state-ok" : "state-alert");
     out.innerHTML = `
       <div class="result-header">
-        <span class="${d.failed === 0 ? "status-text-ok" : "status-text-alert"}">${d.passed}/${d.total} TEST CASES PASS</span>
+        <span class="${d.failed === 0 ? "status-text-ok" : "status-text-alert"}">${d.passed}/${d.total} TEST CASES PASS${escapeHtml(skipNote)}</span>
         <span>${d.elapsed_seconds}s</span>
       </div>
       <div class="table-scroll">

@@ -1,6 +1,6 @@
 """
 Tệp: server.py
-Tác giả: Thành viên 1 - Nhóm 06 (ĐT08)
+Tác giả: Lê Hữu Tài Chinh (@derustdev) - TV1, Nhóm 06 (ĐT08)
 Mô tả:
     Máy chủ Web cục bộ (0 thư viện ngoài, dùng `http.server` chuẩn Python)
     phục vụ giao diện Web Demo trong thư mục `web/` và cung cấp REST API JSON
@@ -33,7 +33,15 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.attacks.common_modulus import attack_common_modulus
 from src.attacks.factoring import factor_modulus, recover_private_key_from_factors
 from src.attacks.small_e import attack_hastad_broadcast, attack_small_e_direct
-from src.math_utils import extended_gcd, generate_prime, is_probable_prime, mod_exp, mod_inverse
+from src.math_utils import (
+    extended_gcd,
+    extended_gcd_trace,
+    generate_prime,
+    is_probable_prime,
+    mod_exp,
+    mod_exp_trace,
+    mod_inverse,
+)
 from src.rsa_core import (
     RSAPublicKey,
     bytes_to_int,
@@ -42,6 +50,7 @@ from src.rsa_core import (
     encrypt_int,
     encrypt_text,
     generate_keypair,
+    validate_rsa_params,
 )
 from src.rsa_defense import HAS_CRYPTOGRAPHY, oaep_decrypt, oaep_encrypt, verify_with_cryptography_library
 
@@ -65,6 +74,7 @@ def _handle_rsa_demo(payload: Dict[str, Any]) -> Dict[str, Any]:
     if bits < 128 or bits > 2048:
         raise ValueError("Độ dài khóa trên giao diện Web hỗ trợ từ 128 đến 2048 bit.")
 
+    warnings = validate_rsa_params(bits, e)
     t0 = time.perf_counter()
     kp = generate_keypair(bits=bits, e=e)
     ct = encrypt_text(plaintext, kp.public_key)
@@ -80,7 +90,7 @@ def _handle_rsa_demo(payload: Dict[str, Any]) -> Dict[str, Any]:
         "decrypted": decrypted,
         "verified": decrypted == plaintext,
         "elapsed_ms": round(elapsed_ms, 2),
-        "warning": "e = 3 rất yếu với Textbook RSA!" if e == 3 else "",
+        "warning": " ".join(warnings),
     }
 
 
@@ -106,8 +116,9 @@ def _handle_hand_example(payload: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError(f"Thông điệp số m phải nằm trong đoạn [0, {n - 1}].")
 
     d = mod_inverse(e, phi)
-    c = mod_exp(m, e, n)
+    c, enc_steps = mod_exp_trace(m, e, n)
     m_dec = mod_exp(c, d, n)
+    _, _, _, gcd_steps = extended_gcd_trace(e, phi)
 
     return {
         "p": p,
@@ -120,6 +131,9 @@ def _handle_hand_example(payload: Dict[str, Any]) -> Dict[str, Any]:
         "c": c,
         "m_decrypted": m_dec,
         "verified": m_dec == m,
+        "enc_steps_count": len(enc_steps),
+        "gcd_steps_count": len(gcd_steps),
+        "enc_steps": enc_steps,
     }
 
 
@@ -324,6 +338,7 @@ def _handle_run_tests() -> Dict[str, Any]:
     cases = []
     passed = 0
     failed = 0
+    skipped = 0
 
     class _CollectingResult(unittest.TestResult):
         def addSuccess(self, test: unittest.TestCase) -> None:
@@ -334,6 +349,16 @@ def _handle_run_tests() -> Dict[str, Any]:
                 "name": test._testMethodName,
                 "doc": (test.shortDescription() or "").strip(),
                 "status": "PASS",
+            })
+
+        def addSkip(self, test: unittest.TestCase, reason: str) -> None:
+            super().addSkip(test, reason)
+            nonlocal skipped
+            skipped += 1
+            cases.append({
+                "name": test._testMethodName,
+                "doc": f"{(test.shortDescription() or '').strip()} [Skip: {reason}]".strip(),
+                "status": "SKIP",
             })
 
         def addFailure(self, test: unittest.TestCase, err: Any) -> None:
@@ -361,8 +386,9 @@ def _handle_run_tests() -> Dict[str, Any]:
     elapsed_s = round(time.perf_counter() - t0, 3)
 
     return {
-        "total": passed + failed,
+        "total": passed + failed + skipped,
         "passed": passed,
+        "skipped": skipped,
         "failed": failed,
         "elapsed_seconds": elapsed_s,
         "cases": cases,

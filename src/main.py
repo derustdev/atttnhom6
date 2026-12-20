@@ -1,6 +1,6 @@
 """
 Tệp: src/main.py
-Tác giả: Thành viên 1 - Nhóm 06 (ĐT08)
+Tác giả: Lê Hữu Tài Chinh (@derustdev) - TV1, Nhóm 06 (ĐT08)
 Mô tả:
     Điểm chạy chính của Đề tài 8 (ĐT08): Cài đặt RSA từ đầu và các tấn công RSA "sách giáo khoa".
     - Mặc định (`python main.py` hoặc `python src/main.py`): chạy đầy đủ 4 phần
