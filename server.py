@@ -1,6 +1,6 @@
 """
 Tệp: server.py
-Tác giả: Lê Hữu Tài Chinh (@derustdev) - TV1, Nhóm 06 (ĐT08)
+Tác giả: Lê Hữu Tài Chinh (@derustdev) - TV1 & @hai2k6it - TV6, Nhóm 06 (ĐT08)
 Mô tả:
     Máy chủ Web cục bộ (0 thư viện ngoài, dùng `http.server` chuẩn Python)
     phục vụ giao diện Web Demo trong thư mục `web/` và cung cấp REST API JSON
@@ -38,6 +38,7 @@ from src.math_utils import (
     extended_gcd_trace,
     generate_prime,
     is_probable_prime,
+    miller_rabin_trace,
     mod_exp,
     mod_exp_trace,
     mod_inverse,
@@ -135,6 +136,54 @@ def _handle_hand_example(payload: Dict[str, Any]) -> Dict[str, Any]:
         "gcd_steps_count": len(gcd_steps),
         "enc_steps": enc_steps,
     }
+
+
+def _handle_rsa_trace(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """API hiển thị từng bước thuật toán (Bình phương & Nhân, Euclid mở rộng, Miller-Rabin)."""
+    algo = str(payload.get("algo", "mod_exp"))
+
+    if algo == "mod_exp":
+        base = int(payload.get("a", 3))
+        exponent = int(payload.get("b", 13))
+        modulus = int(payload.get("n", 17))
+        if exponent < 0 or exponent > 10**18 or modulus <= 0:
+            raise ValueError("Tham số không hợp lệ (cần 0 <= b <= 10^18 và n > 0).")
+        res, steps = mod_exp_trace(base, exponent, modulus)
+        return {
+            "algo": "mod_exp",
+            "summary": f"{base}^{exponent} mod {modulus} = {res}",
+            "result": res,
+            "steps": steps,
+        }
+
+    if algo == "extended_gcd":
+        a = int(payload.get("a", 17))
+        b = int(payload.get("b", 3120))
+        if abs(a) > 10**18 or abs(b) > 10**18:
+            raise ValueError("Tham số vượt quá giới hạn hiển thị bảng bước.")
+        g, x, y, steps = extended_gcd_trace(a, b)
+        return {
+            "algo": "extended_gcd",
+            "summary": f"gcd({a}, {b}) = {g}; ({x})*{a} + ({y})*{b} = {g}",
+            "gcd": g,
+            "x": x,
+            "y": y,
+            "steps": steps,
+        }
+
+    if algo == "miller_rabin":
+        n = int(payload.get("n", 561))
+        if n < 2 or n > 10**18:
+            raise ValueError("Cần chọn số nguyên n trong đoạn [2, 10^18].")
+        probable, steps = miller_rabin_trace(n, bases=(2, 3, 5))
+        return {
+            "algo": "miller_rabin",
+            "summary": f"n = {n} -> {'Có khả năng nguyên tố' if probable else 'Hợp số chắc chắn'}",
+            "is_probable_prime": probable,
+            "steps": steps,
+        }
+
+    raise ValueError("Thuật toán trace phải là mod_exp, extended_gcd hoặc miller_rabin.")
 
 
 def _handle_attack_small_e(payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -460,6 +509,7 @@ class DT08RequestHandler(BaseHTTPRequestHandler):
         routes: Dict[str, Any] = {
             "/api/rsa/demo": _handle_rsa_demo,
             "/api/rsa/hand-example": _handle_hand_example,
+            "/api/rsa/trace": _handle_rsa_trace,
             "/api/attack/small-e": _handle_attack_small_e,
             "/api/attack/common-mod": _handle_attack_common_mod,
             "/api/attack/factoring": _handle_attack_factoring,
