@@ -3,244 +3,266 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ĐT08 - RSA từ đầu &amp; Các tấn công Textbook RSA (Nhóm 06)</title>
+  <title>Phòng thí nghiệm RSA (ĐT08 - Nhóm 06)</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <div>
-        <div class="meta-line">An toàn Thông tin (31221010) · Nhóm 06 · Đề tài 08</div>
+        <p class="meta-line">Học phần An toàn Thông tin (31221010), Nhóm 06, Đề tài 08</p>
         <h1>Cài đặt RSA từ đầu &amp; Các tấn công RSA "Sách giáo khoa"</h1>
         <p class="subtitle">Câu hỏi trọng tâm: <strong>Những cách dùng RSA nào bị phá dù thuật toán đúng?</strong></p>
       </div>
-      <div class="env-note">
-        <div>CSPRNG: <code>secrets</code></div>
-        <div>Phòng thủ: <code>RSA-OAEP (RFC 8017)</code></div>
-        <div>Frontend: <code>TypeScript</code></div>
-      </div>
+      <dl class="spec-strip" aria-label="Thông số môi trường mật mã">
+        <div><dt>Nguồn ngẫu nhiên</dt><dd><code>secrets</code></dd></div>
+        <div><dt>Cơ chế đệm</dt><dd><code>OAEP-SHA256</code></dd></div>
+        <div><dt>Chuẩn đối chiếu</dt><dd><code>RFC 8017</code></dd></div>
+      </dl>
     </div>
   </header>
 
   <main class="container main-wrap">
-    <nav class="nav-tabs" aria-label="Điều hướng chức năng">
-      <button type="button" class="tab-btn active" data-tab="panel-rsa">1. RSA &amp; Tính tay</button>
-      <button type="button" class="tab-btn" data-tab="panel-trace">2. Xem từng bước (Trace)</button>
-      <button type="button" class="tab-btn" data-tab="panel-attacks">3. Ba tấn công RSA</button>
-      <button type="button" class="tab-btn" data-tab="panel-oaep">4. Phòng thủ OAEP</button>
-      <button type="button" class="tab-btn" data-tab="panel-bench">5. Benchmark &amp; 27 Tests</button>
-    </nav>
+    <div class="nav-tabs" role="tablist" aria-label="Các khu vực thực nghiệm RSA">
+      <button type="button" id="tab-trigger-rsa" role="tab" aria-selected="true" aria-controls="panel-rsa" tabindex="0" class="tab-btn active" data-tab="panel-rsa" data-hash="rsa">1. RSA &amp; Tính tay</button>
+      <button type="button" id="tab-trigger-trace" role="tab" aria-selected="false" aria-controls="panel-trace" tabindex="-1" class="tab-btn" data-tab="panel-trace" data-hash="trace">2. Vết từng bước</button>
+      <button type="button" id="tab-trigger-attacks" role="tab" aria-selected="false" aria-controls="panel-attacks" tabindex="-1" class="tab-btn" data-tab="panel-attacks" data-hash="attacks">3. Ba tấn công RSA</button>
+      <button type="button" id="tab-trigger-oaep" role="tab" aria-selected="false" aria-controls="panel-oaep" tabindex="-1" class="tab-btn" data-tab="panel-oaep" data-hash="oaep">4. Phòng thủ OAEP</button>
+      <button type="button" id="tab-trigger-bench" role="tab" aria-selected="false" aria-controls="panel-bench" tabindex="-1" class="tab-btn" data-tab="panel-bench" data-hash="benchmark">5. Benchmark &amp; 27 Tests</button>
+    </div>
 
     <!-- PANEL 1: RSA & TÍNH TAY -->
-    <section id="panel-rsa" class="tab-panel active">
-      <div class="two-col">
-        <div class="box">
-          <h2>1.1 Sinh khóa &amp; Mã hóa / Giải mã RSA</h2>
-          <p class="hint">Tự cài đặt từ đầu bằng Miller–Rabin, Euclid mở rộng và Bình phương &amp; Nhân.</p>
+    <section id="panel-rsa" role="tabpanel" aria-labelledby="tab-trigger-rsa" class="tab-panel active">
+      <div class="lab-split">
+        <section class="workbench">
+          <div class="bench-head">
+            <h2>1.1 Sinh khóa &amp; Mã hóa Textbook RSA</h2>
+            <p class="hint">Sinh số nguyên tố bằng Miller–Rabin (40 vòng), nghịch đảo Euclid mở rộng và lũy thừa Bình phương &amp; Nhân.</p>
+          </div>
           <form id="form-rsa-demo" class="form-stack">
             <div class="row-2">
-              <label>
+              <label for="rsa-bits">
                 Độ dài khóa (bit)
                 <select id="rsa-bits">
-                  <option value="256">256 bit (nhanh)</option>
-                  <option value="512" selected>512 bit (demo)</option>
+                  <option value="256">256 bit (minh họa)</option>
+                  <option value="512" selected>512 bit (demo nhanh)</option>
                   <option value="1024">1024 bit</option>
-                  <option value="2048">2048 bit (an toàn)</option>
+                  <option value="2048">2048 bit (khuyến nghị)</option>
                 </select>
               </label>
-              <label>
+              <label for="rsa-e">
                 Số mũ công khai e
                 <input id="rsa-e" type="number" value="65537" min="3" step="2" />
               </label>
             </div>
-            <label>
+            <div id="rsa-param-meter" class="param-meter" aria-live="polite">
+              Đánh giá tham số: 512 bit, Textbook RSA (không đệm) — chỉ dùng để học thuật, phân tích được nếu khóa ngắn.
+            </div>
+            <label for="rsa-msg">
               Bản rõ (UTF-8)
-              <input id="rsa-msg" type="text" value="Xin chao ATTT - Nhom 06 - DT08!" />
+              <input id="rsa-msg" type="text" value="Xin chao ATTT - Nhom 06 - DT08!" autocomplete="off" />
             </label>
-            <button type="submit" class="btn">Sinh khóa &amp; Mã hóa</button>
+            <div>
+              <button type="submit" class="btn" data-busy-text="Đang sinh khóa &amp; mã hóa...">Sinh khóa &amp; Mã hóa</button>
+            </div>
           </form>
-          <div id="out-rsa-demo" class="result hidden"></div>
-        </div>
+          <div id="out-rsa-demo" class="result hidden" aria-live="polite"></div>
+        </section>
 
-        <div class="box">
-          <h2>1.2 Ví dụ tính tay tham số nhỏ</h2>
-          <p class="hint">Kiểm tra nhanh ví dụ tính tay (p = 61, q = 53, e = 17, m = 65) khi vấn đáp.</p>
+        <section class="workbench">
+          <div class="bench-head">
+            <h2>1.2 Kiểm chứng ví dụ tính tay</h2>
+            <p class="hint">Đối chiếu trực tiếp ví dụ trong báo cáo (p = 61, q = 53, e = 17, m = 65) hoặc đổi số khi vấn đáp.</p>
+          </div>
           <form id="form-hand" class="form-stack">
             <div class="row-4">
-              <label>p<input id="hand-p" type="number" value="61" /></label>
-              <label>q<input id="hand-q" type="number" value="53" /></label>
-              <label>e<input id="hand-e" type="number" value="17" /></label>
-              <label>m<input id="hand-m" type="number" value="65" /></label>
+              <label for="hand-p">Số nguyên tố p<input id="hand-p" type="number" value="61" /></label>
+              <label for="hand-q">Số nguyên tố q<input id="hand-q" type="number" value="53" /></label>
+              <label for="hand-e">Số mũ e<input id="hand-e" type="number" value="17" /></label>
+              <label for="hand-m">Bản rõ số m<input id="hand-m" type="number" value="65" /></label>
             </div>
-            <button type="submit" class="btn btn-outline">Tính toán tham số</button>
+            <div>
+              <button type="submit" class="btn btn-outline" data-busy-text="Đang tính...">Tính toán tham số</button>
+            </div>
           </form>
-          <div id="out-hand" class="result hidden"></div>
-        </div>
+          <div id="out-hand" class="result hidden" aria-live="polite"></div>
+        </section>
       </div>
     </section>
 
-    <!-- PANEL 2: TRACE TỪNG BƯỚC (TV6 + TV2) -->
-    <section id="panel-trace" class="tab-panel">
-      <div class="box">
-        <h2>2. Minh họa từng bước thuật toán cốt lõi (Step-by-step Trace)</h2>
-        <p class="hint">Hiển thị chi tiết từng vòng lặp của Bình phương &amp; Nhân, Euclid mở rộng và Miller–Rabin.</p>
+    <!-- PANEL 2: TRACE TỪNG BƯỚC -->
+    <section id="panel-trace" role="tabpanel" aria-labelledby="tab-trigger-trace" class="tab-panel" hidden>
+      <section class="workbench">
+        <div class="bench-head">
+          <h2>2. Bảng vết từng vòng lặp thuật toán</h2>
+          <p class="hint">Trích xuất trực tiếp từng bước trung gian từ <code>mod_exp_trace</code>, <code>extended_gcd_trace</code> và <code>miller_rabin_trace</code>.</p>
+        </div>
         <form id="form-trace" class="form-stack">
           <div class="row-4">
-            <label>
-              Thuật toán
+            <label for="trace-algo">
+              Thuật toán cần xem vết
               <select id="trace-algo">
                 <option value="mod_exp" selected>Bình phương &amp; Nhân (a^b mod n)</option>
                 <option value="extended_gcd">Euclid mở rộng gcd(a, b)</option>
-                <option value="miller_rabin">Kiểm tra nguyên tố Miller–Rabin (n)</option>
+                <option value="miller_rabin">Kiểm tra Miller–Rabin (n)</option>
               </select>
             </label>
-            <label id="wrap-trace-a">Tham số a<input id="trace-a" type="number" value="3" /></label>
-            <label id="wrap-trace-b">Tham số b<input id="trace-b" type="number" value="13" /></label>
-            <label id="wrap-trace-n">Modulo / Số n<input id="trace-n" type="number" value="17" /></label>
+            <label id="wrap-trace-a" for="trace-a">Cơ số / Số a<input id="trace-a" type="number" value="3" /></label>
+            <label id="wrap-trace-b" for="trace-b">Số mũ / Số b<input id="trace-b" type="number" value="13" /></label>
+            <label id="wrap-trace-n" for="trace-n">Modulo / Số lẻ n<input id="trace-n" type="number" value="17" /></label>
           </div>
           <div>
-            <button type="submit" class="btn">Chạy &amp; Xem từng bước</button>
+            <button type="submit" class="btn" data-busy-text="Đang dựng bảng vết...">Chạy &amp; Xem bảng vết</button>
           </div>
         </form>
-        <div id="out-trace" class="result hidden"></div>
-      </div>
+        <div id="out-trace" class="result hidden" aria-live="polite"></div>
+      </section>
     </section>
 
     <!-- PANEL 3: 3 TẤN CÔNG -->
-    <section id="panel-attacks" class="tab-panel">
-      <div class="stack-gap">
-        <div class="box">
-          <h2>3.1 Tấn công 1: Số mũ công khai nhỏ (e = 3)</h2>
-          <p class="hint">Trực tiếp lấy căn bậc 3 khi m³ &lt; n, hoặc dùng Định lý số dư Trung Hoa (Håstad Broadcast) khi gửi cho 3 người.</p>
+    <section id="panel-attacks" role="tabpanel" aria-labelledby="tab-trigger-attacks" class="tab-panel" hidden>
+      <div class="section-list">
+        <section class="workbench">
+          <div class="bench-head">
+            <h2>3.1 Tấn công 1: Số mũ công khai nhỏ (e = 3)</h2>
+            <p class="hint">Khai thác căn bậc 3 nguyên khi m³ &lt; n, hoặc ghép 3 bản mã bằng Định lý số dư Trung Hoa (Håstad Broadcast).</p>
+          </div>
           <form id="form-small-e" class="form-stack">
             <div class="row-2">
-              <label>
-                Chế độ tấn công
+              <label for="se-mode">
+                Kịch bản khai thác
                 <select id="se-mode">
-                  <option value="direct" selected>1A: Trực tiếp (m³ &lt; n)</option>
-                  <option value="broadcast">1B: Håstad Broadcast (CRT - 3 người nhận)</option>
+                  <option value="direct" selected>1A: Trực tiếp lấy căn bậc 3 (m³ &lt; n)</option>
+                  <option value="broadcast">1B: Håstad Broadcast (CRT trên 3 người nhận)</option>
                 </select>
               </label>
-              <label>
+              <label for="se-msg">
                 Bản rõ thử nghiệm
-                <input id="se-msg" type="text" value="SECRET_E3" />
+                <input id="se-msg" type="text" value="SECRET_E3" autocomplete="off" />
               </label>
             </div>
-            <div><button type="submit" class="btn">Thực hiện tấn công e = 3</button></div>
+            <div><button type="submit" class="btn" data-busy-text="Đang khai thác e = 3...">Chạy tấn công e = 3</button></div>
           </form>
-          <div id="out-small-e" class="result hidden"></div>
-        </div>
+          <div id="out-small-e" class="result hidden" aria-live="polite"></div>
+        </section>
 
-        <div class="box">
-          <h2>3.2 Tấn công 2: Dùng chung Modulus n (Common Modulus)</h2>
-          <p class="hint">Khôi phục bản rõ từ 2 bản mã cùng modulus n khi gcd(e₁, e₂) = 1 mà không cần khóa bí mật d.</p>
+        <section class="workbench">
+          <div class="bench-head">
+            <h2>3.2 Tấn công 2: Dùng chung Modulus n (Common Modulus)</h2>
+            <p class="hint">Tìm hệ số Bézout s₁e₁ + s₂e₂ = 1 để khôi phục bản rõ từ hai bản mã cùng modulus n mà không cần khóa bí mật d.</p>
+          </div>
           <form id="form-common-mod" class="form-stack">
             <div class="row-3">
-              <label>Số mũ e₁<input id="cm-e1" type="number" value="17" /></label>
-              <label>Số mũ e₂<input id="cm-e2" type="number" value="65537" /></label>
-              <label>Bản rõ thử nghiệm<input id="cm-msg" type="text" value="COMMON_MODULUS_LEAKED!" /></label>
+              <label for="cm-e1">Số mũ e₁<input id="cm-e1" type="number" value="17" /></label>
+              <label for="cm-e2">Số mũ e₂<input id="cm-e2" type="number" value="65537" /></label>
+              <label for="cm-msg">Bản rõ thử nghiệm<input id="cm-msg" type="text" value="COMMON_MODULUS_LEAKED!" autocomplete="off" /></label>
             </div>
-            <div><button type="submit" class="btn">Thực hiện Common Modulus</button></div>
+            <div><button type="submit" class="btn" data-busy-text="Đang tính Bézout...">Chạy Common Modulus</button></div>
           </form>
-          <div id="out-common-mod" class="result hidden"></div>
-        </div>
+          <div id="out-common-mod" class="result hidden" aria-live="polite"></div>
+        </section>
 
-        <div class="box">
-          <h2>3.3 Tấn công 3: Phân tích thừa số khóa ngắn</h2>
-          <p class="hint">Tách n = p × q bằng Pollard's Rho, Fermat (p, q gần nhau) hoặc Chia thử để tính lại khóa bí mật d.</p>
+        <section class="workbench">
+          <div class="bench-head">
+            <h2>3.3 Tấn công 3: Phân tích thừa số khóa ngắn</h2>
+            <p class="hint">Phân tích n = p × q bằng Pollard's Rho (Brent), Fermat (khi p, q gần nhau) hoặc Chia thử để tính lại khóa bí mật d.</p>
+          </div>
           <form id="form-factoring" class="form-stack">
             <div class="row-3">
-              <label>Độ dài khóa (24–64 bit)<input id="fac-bits" type="number" value="48" min="24" max="64" step="4" /></label>
-              <label>
-                Thuật toán
+              <label for="fac-bits">Độ dài khóa (24–64 bit)<input id="fac-bits" type="number" value="48" min="24" max="64" step="4" /></label>
+              <label for="fac-method">
+                Thuật toán phân tích
                 <select id="fac-method">
                   <option value="pollard_rho" selected>Pollard's Rho (Brent)</option>
                   <option value="fermat">Fermat (p, q gần nhau)</option>
-                  <option value="trial_division">Trial Division</option>
+                  <option value="trial_division">Trial Division (Chia thử)</option>
                 </select>
               </label>
-              <label>Số bí mật m<input id="fac-secret" type="number" value="123456789" /></label>
+              <label for="fac-secret">Số bí mật m<input id="fac-secret" type="number" value="123456789" /></label>
             </div>
-            <div><button type="submit" class="btn">Phân tích khóa &amp; Giải mã</button></div>
+            <div><button type="submit" class="btn" data-busy-text="Đang phân tích n...">Phân tích khóa &amp; Giải mã</button></div>
           </form>
-          <div id="out-factoring" class="result hidden"></div>
-        </div>
+          <div id="out-factoring" class="result hidden" aria-live="polite"></div>
+        </section>
       </div>
     </section>
 
     <!-- PANEL 4: PHÒNG THỦ OAEP -->
-    <section id="panel-oaep" class="tab-panel">
-      <div class="box">
-        <h2>4. Phòng thủ bằng RSA-OAEP (SHA-256 + MGF1 theo RFC 8017)</h2>
-        <p class="hint">Đệm ngẫu nhiên giúp mỗi lần mã hóa sinh bản mã khác nhau, chặn tấn công e = 3 và phát hiện bản mã bị sửa 1 byte.</p>
+    <section id="panel-oaep" role="tabpanel" aria-labelledby="tab-trigger-oaep" class="tab-panel" hidden>
+      <section class="workbench">
+        <div class="bench-head">
+          <h2>4. Phòng thủ bằng RSA-OAEP (SHA-256 + MGF1 theo RFC 8017)</h2>
+          <p class="hint">Mỗi lần mã hóa trộn thêm seed ngẫu nhiên 32 byte từ <code>secrets.token_bytes</code>: triệt tiêu tính xác định, chặn tấn công e = 3 và từ chối bản mã bị sửa.</p>
+        </div>
         <form id="form-oaep" class="form-stack">
           <div class="row-2">
-            <label>Thông điệp cần bảo vệ<input id="oaep-msg" type="text" value="SECRET_E3" /></label>
-            <label>
+            <label for="oaep-msg">Thông điệp cần bảo vệ<input id="oaep-msg" type="text" value="SECRET_E3" autocomplete="off" /></label>
+            <label for="oaep-bits">
               Độ dài khóa
               <select id="oaep-bits">
                 <option value="1024" selected>1024 bit (demo nhanh)</option>
-                <option value="2048">2048 bit (khuyến nghị thực tế)</option>
+                <option value="2048">2048 bit (khuyến nghị NIST)</option>
               </select>
             </label>
           </div>
-          <label class="checkbox-line">
+          <label class="checkbox-line" for="oaep-tamper">
             <input id="oaep-tamper" type="checkbox" checked />
-            <span>Giả lập kẻ tấn công sửa 1 byte trên bản mã trước khi giải mã</span>
+            <span>Giả lập kẻ tấn công lật 1 bit cuối trên bản mã trước khi giải mã</span>
           </label>
-          <div><button type="submit" class="btn">Kiểm chứng RSA-OAEP</button></div>
+          <div><button type="submit" class="btn" data-busy-text="Đang kiểm chứng OAEP...">Kiểm chứng RSA-OAEP</button></div>
         </form>
-        <div id="out-oaep" class="result hidden"></div>
-      </div>
+        <div id="out-oaep" class="result hidden" aria-live="polite"></div>
+      </section>
     </section>
 
     <!-- PANEL 5: BENCHMARK & TESTS -->
-    <section id="panel-bench" class="tab-panel">
-      <div class="stack-gap">
-        <div class="box">
+    <section id="panel-bench" role="tabpanel" aria-labelledby="tab-trigger-bench" class="tab-panel" hidden>
+      <div class="section-list">
+        <section class="workbench">
           <div class="box-header">
             <div>
-              <h2>5.1 Kết quả đo thời gian phân tích thừa số (32–128 bit)</h2>
-              <p class="hint">Dữ liệu từ <code>evidence/benchmark_results.csv</code> và biểu đồ <code>evidence/factoring_time_chart.png</code>.</p>
+              <h2>5.1 Số liệu &amp; Biểu đồ phân tích thừa số (32–128 bit)</h2>
+              <p class="hint">Đo đối chiếu giữa <code>pollard_rho</code> tự cài và <code>sympy</code> trong <code>evidence/benchmark_results.csv</code>.</p>
             </div>
-            <button type="button" id="btn-reload-bench" class="btn btn-outline">Tải lại dữ liệu</button>
+            <button type="button" id="btn-reload-bench" class="btn btn-outline" data-busy-text="Đang tải...">Tải lại số liệu</button>
           </div>
           <div id="bench-chart-wrap" class="chart-box"></div>
           <div class="table-wrap">
             <table id="bench-table">
               <thead>
                 <tr>
-                  <th>Bit</th>
-                  <th>Đạt</th>
-                  <th>Trung bình (s)</th>
-                  <th>Min (s)</th>
-                  <th>Max (s)</th>
-                  <th>Trạng thái</th>
-                  <th>Thuật toán</th>
+                  <th scope="col">Khóa (bit)</th>
+                  <th scope="col">Mẫu đạt</th>
+                  <th scope="col" class="num-col">Trung bình (s)</th>
+                  <th scope="col" class="num-col">Min (s)</th>
+                  <th scope="col" class="num-col">Max (s)</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Thuật toán</th>
                 </tr>
               </thead>
               <tbody></tbody>
             </table>
           </div>
-        </div>
+        </section>
 
-        <div class="box">
+        <section class="workbench">
           <div class="box-header">
             <div>
               <h2>5.2 Bộ kiểm thử tự động (27 Test Cases)</h2>
-              <p class="hint">Chạy trực tiếp toàn bộ unit tests trong thư mục <code>tests/</code>.</p>
+              <p class="hint">Thực thi trực tiếp <code>tests/test_rsa.py</code> (TC01–TC20) và <code>tests/test_tv4.py</code> (7 ca kiểm thử).</p>
             </div>
-            <button type="button" id="btn-run-tests" class="btn">Chạy 27 Test Cases</button>
+            <button type="button" id="btn-run-tests" class="btn" data-busy-text="Đang chạy 27 ca kiểm thử...">Chạy 27 Test Cases</button>
           </div>
-          <div id="out-tests" class="result hidden"></div>
-        </div>
+          <div id="out-tests" class="result hidden" aria-live="polite"></div>
+        </section>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      Đồ án cuối kỳ An toàn Thông tin (31221010) · Nhóm 06 · Đề tài 08 · Giao diện TypeScript tối giản.
+    <div class="container footer-inner">
+      <span>Báo cáo cuối kỳ An toàn Thông tin (31221010)</span>
+      <span>Nhóm 06 — Đề tài 08: RSA &amp; Textbook RSA Attacks</span>
     </div>
   </footer>
 

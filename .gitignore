@@ -14,3 +14,6 @@ Thumbs.db
 
 # File nén nộp bài (tránh commit file zip lớn lên Git)
 *.zip
+
+# Công cụ rà soát giao diện nội bộ
+.unslop-anything/
