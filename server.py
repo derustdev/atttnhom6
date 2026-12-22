@@ -1,6 +1,6 @@
 """
 Tệp: server.py
-Tác giả: Lê Hữu Tài Chinh (@derustdev) - TV1 & @hai2k6it - TV6, Nhóm 06 (ĐT08)
+Tác giả: Lê Hữu Tài Chinh - 3120224019 (@derustdev) - TV1 & Lê Dương Hoàng Hải - 3120224042 (@hai2k6it) - TV6, Nhóm 06 (ĐT08)
 Mô tả:
     Máy chủ Web cục bộ (0 thư viện ngoài, dùng `http.server` chuẩn Python)
     phục vụ giao diện Web Demo trong thư mục `web/` và cung cấp REST API JSON

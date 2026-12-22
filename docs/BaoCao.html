@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Báo cáo cuối kỳ ATTT (31221010) - Nhóm 06 - ĐT08</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 24mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 11.5pt;
+      line-height: 1.5;
+      color: #111;
+      margin: 0;
+    }
+    /* Trang bìa */
+    .cover {
+      page-break-after: always;
+      min-height: 245mm;
+      border: 2px double #1a2332;
+      padding: 20mm 16mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .cover-top p { margin: 4px 0; font-size: 12pt; }
+    .cover-school { font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cover-title-box { margin: 22mm 0 14mm; }
+    .cover-kicker { font-size: 13pt; font-weight: bold; color: #1f3a5f; margin-bottom: 8px; }
+    .cover-title { font-size: 20pt; font-weight: bold; line-height: 1.3; margin: 8px 0; text-transform: uppercase; }
+    .cover-code { font-size: 13pt; font-style: italic; color: #333; margin-top: 6px; }
+    .cover-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14mm auto 0;
+      font-size: 11pt;
+      text-align: left;
+    }
+    .cover-table th, .cover-table td {
+      border: 1px solid #444;
+      padding: 6px 10px;
+    }
+    .cover-table th { background: #eef2f6; text-align: center; }
+    .cover-foot { font-size: 11.5pt; margin-top: 12mm; }
+
+    /* Nội dung chính */
+    h1 {
+      font-size: 15pt;
+      color: #162a45;
+      border-bottom: 1.5px solid #162a45;
+      padding-bottom: 4px;
+      margin: 18px 0 10px;
+      page-break-after: avoid;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: 12.5pt;
+      color: #1f3a5f;
+      margin: 14px 0 6px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11.5pt;
+      margin: 10px 0 4px;
+      page-break-after: avoid;
+    }
+    p { margin: 6px 0; text-align: justify; }
+    ul, ol { margin: 6px 0 8px 20px; padding: 0; }
+    li { margin-bottom: 4px; text-align: justify; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.8pt;
+      background: #f3f4f6;
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+      line-height: 1.4;
+      background: #f7f8fa;
+      border: 1px solid #d1d5db;
+      border-left: 3px solid #1f3a5f;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+      margin: 8px 0;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px;
+      font-size: 9.8pt;
+      page-break-inside: auto;
+    }
+    table.data-table tr { page-break-inside: avoid; }
+    table.data-table th, table.data-table td {
+      border: 1px solid #666;
+      padding: 5px 7px;
+      vertical-align: top;
+    }
+    table.data-table th {
+      background: #eef2f6;
+      font-weight: bold;
+      text-align: left;
+    }
+    .num { text-align: right; font-family: Consolas, monospace; font-size: 9.3pt; }
+    .center { text-align: center; }
+    .callout {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1f3a5f;
+      padding: 8px 12px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+    .figure {
+      text-align: center;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    .figure img {
+      max-width: 96%;
+      max-height: 115mm;
+      border: 1px solid #ccc;
+    }
+    .caption {
+      font-size: 10pt;
+      font-style: italic;
+      color: #333;
+      margin-top: 4px;
+      text-align: center;
+    }
+    .page-break { page-break-before: always; }
+    .toc-box {
+      border: 1px solid #bbb;
+      padding: 12px 16px;
+      background: #fafafa;
+      margin-bottom: 14px;
+    }
+    .toc-box h2 { margin-top: 0; text-align: center; text-transform: uppercase; }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { padding: 3px 0; border-bottom: 1px dotted #ccc; font-size: 11pt; }
+    .sign-col { height: 28px; }
+  </style>
+</head>
+<body>
+
+  <!-- MỤC 1: TRANG BÌA -->
+  <section class="cover">
+    <div class="cover-top">
+      <p class="cover-school">BÁO CÁO ĐỒ ÁN CUỐI KỲ HỌC PHẦN</p>
+      <p><strong>AN TOÀN THÔNG TIN (MÃ HỌC PHẦN: 31221010)</strong></p>
+      <p>Bài đánh giá cuối kỳ A3.1 (50%) — Khung đánh giá Rubric RH3</p>
+    </div>
+
+    <div class="cover-title-box">
+      <div class="cover-kicker">ĐỀ TÀI 08 (ĐT08) · NHÓM 06</div>
+      <div class="cover-title">CÀI ĐẶT RSA TỪ ĐẦU VÀ CÁC TẤN CÔNG RSA "SÁCH GIÁO KHOA"</div>
+      <div class="cover-code">Câu hỏi trọng tâm: "Những cách dùng RSA nào bị phá dù thuật toán đúng?"</div>
+    </div>
+
+    <div>
+      <p style="text-align:center; font-weight:bold; margin-bottom:6px;">DANH SÁCH THÀNH VIÊN NHÓM 06</p>
+      <table class="cover-table">
+        <thead>
+          <tr>
+            <th style="width:8%;">STT</th>
+            <th style="width:20%;">MSSV</th>
+            <th style="width:36%;">Họ và tên</th>
+            <th style="width:20%;">GitHub</th>
+            <th style="width:16%;">Vai trò</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="center">1</td><td>3120224019</td><td>Lê Hữu Tài Chinh</td><td><code>@derustdev</code></td><td>Trưởng nhóm</td></tr>
+          <tr><td class="center">2</td><td>3120224132</td><td>Nguyễn Tuấn Nhật Thanh</td><td><code>@NTNThanh0609</code></td><td>Thành viên 2</td></tr>
+          <tr><td class="center">3</td><td>3120224145</td><td>Nguyễn Quốc Tín</td><td><code>@quoctin88jr</code></td><td>Thành viên 3</td></tr>
+          <tr><td class="center">4</td><td>3120224094</td><td>Lê Văn Mạnh</td><td><code>@let351862-max</code></td><td>Thành viên 4</td></tr>
+          <tr><td class="center">5</td><td>3120224064</td><td>Phan Văn Hợp</td><td><code>@kurunetwork</code></td><td>Thành viên 5</td></tr>
+          <tr><td class="center">6</td><td>3120224042</td><td>Lê Dương Hoàng Hải</td><td><code>@hai2k6it</code></td><td>Thành viên 6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cover-foot">
+      <p>Kho lưu trữ mã nguồn: <code>https://github.com/derustdev/atttnhom6</code></p>
+      <p><strong>Năm học 2026</strong></p>
+    </div>
+  </section>
+
+  <!-- MỤC LỤC -->
+  <div class="toc-box">
+    <h2>Mục lục báo cáo</h2>
+    <ul class="toc-list">
+      <li>1. Giới thiệu bài toán, phạm vi và môi trường thực nghiệm</li>
+      <li>2. Cơ sở lý thuyết và Mô hình mối đe dọa (Threat Model)</li>
+      <li>3. Thiết kế hệ thống, định dạng dữ liệu và mã giả thuật toán</li>
+      <li>4. Cài đặt, cấu hình và thực hành lập trình an toàn</li>
+      <li>5. Kiểm thử, tấn công thử, phòng thủ và kết quả thực nghiệm</li>
+      <li>6. Đánh giá tổng kết và trả lời câu hỏi trọng tâm</li>
+      <li>7. Phân công công việc, đóng góp và nhật ký thực hiện</li>
+      <li>8. Tài liệu tham khảo và khai báo sử dụng công cụ AI</li>
+    </ul>
+  </div>
+
+  <!-- MỤC 2: GIỚI THIỆU BÀI TOÁN -->
+  <h1>1. Giới thiệu bài toán, phạm vi và môi trường thực nghiệm</h1>
+  <h2>1.1 Câu hỏi trọng tâm</h2>
+  <p>
+    Hệ mật khóa công khai RSA (Rivest–Shamir–Adleman) là một trong những nền tảng quan trọng nhất của an toàn thông tin hiện đại.
+    Tuy nhiên, khoảng cách giữa một thuật toán đúng về mặt toán học và một triển khai an toàn trong thực tế là rất lớn.
+    Đồ án này giải quyết trực tiếp câu hỏi trọng tâm:
+  </p>
+  <div class="callout">
+    <strong>"Những cách dùng RSA nào bị phá dù thuật toán đúng?"</strong>
+  </div>
+
+  <h2>1.2 Phạm vi và giả định</h2>
+  <ul>
+    <li><strong>Cài đặt từ đầu (From scratch):</strong> Tự cài đặt thuật toán kiểm tra tính nguyên tố <em>Miller–Rabin</em> (40 vòng), thuật toán <em>Euclid mở rộng</em> tính nghịch đảo modulo, thuật toán <em>Bình phương và Nhân</em> (Square-and-Multiply) và hoàn thiện sinh khóa, mã hóa, giải mã Textbook RSA.</li>
+    <li><strong>Tái hiện 3 tấn công trên Textbook RSA:</strong> (1) Mũ công khai nhỏ <code>e = 3</code> (cả kịch bản trực tiếp <code>m³ &lt; n</code> lẫn Håstad Broadcast bằng CRT); (2) Dùng chung modulus <code>n</code> (Common Modulus Attack); (3) Phân tích thừa số khóa ngắn bằng <em>Pollard's Rho (Brent)</em>, <em>Fermat</em> (khi <code>p, q</code> gần nhau), <em>Pollard's p-1</em> và <em>Trial Division</em>.</li>
+    <li><strong>Đo thời gian thực nghiệm (32–128 bit):</strong> Đo đối chiếu thời gian phân tích thừa số theo độ dài khóa từ 32 đến 128 bit (bước 8 bit) giữa <code>pollard_rho</code> tự cài và <code>sympy.factorint</code>, xuất bảng CSV và biểu đồ thang tuyến tính + logarit.</li>
+    <li><strong>Phòng thủ đối chứng:</strong> Cài đặt <strong>RSA-OAEP (SHA-256 + MGF1)</strong> theo RFC 8017, chứng minh chặn được tấn công <code>e = 3</code>, chống mã hóa xác định và phát hiện bản mã bị sửa dù chỉ 1 bit.</li>
+    <li><strong>Giả định và đạo đức:</strong> Mọi thử nghiệm tấn công chỉ thực hiện cục bộ trên khóa và dữ liệu do nhóm tự sinh (<code>data/demo_keys/</code> ghi rõ chỉ dùng cho demo). Không sử dụng khóa thật hay tác động tới hệ thống bên ngoài.</li>
+  </ul>
+
+  <h2>1.3 Môi trường thực nghiệm (Lab)</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th style="width:28%;">Thành phần</th><th>Thông số sử dụng</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Hệ điều hành</td><td>Windows 11 (phát triển &amp; demo CLI/Web) và Linux 6.18.64 (đo benchmark so sánh <code>pollard_rho</code> / <code>sympy</code>)</td></tr>
+      <tr><td>Ngôn ngữ &amp; phiên bản</td><td>Python 3.13.9 (Windows), Python 3.12.16 (Linux); TypeScript ES2020 biên dịch sẵn sang JavaScript cho giao diện Web</td></tr>
+      <tr><td>Thư viện cốt lõi</td><td>Thư viện chuẩn Python: <code>secrets</code>, <code>hashlib</code>, <code>hmac</code>, <code>http.server</code>, <code>unittest</code>, <code>json</code>, <code>csv</code></td></tr>
+      <tr><td>Thư viện mở rộng</td><td><code>matplotlib &gt;= 3.8.0</code> (vẽ biểu đồ); <code>cryptography &gt;= 42.0</code> (đối chiếu chuẩn OAEP); <code>sympy &gt;= 1.12</code> (đối chiếu phân tích khóa 32–128 bit)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- MỤC 3: CƠ SỞ LÝ THUYẾT & MÔ HÌNH MỐI ĐE DỌA -->
+  <h1 class="page-break">2. Cơ sở lý thuyết và Mô hình mối đe dọa</h1>
+  <h2>2.1 Cơ sở toán học của hệ mật RSA</h2>
+  <p>Hệ mật RSA dựa trên tính bất đối xứng tính toán: phép nhân hai số nguyên tố lớn <code>n = p · q</code> rất nhanh, nhưng bài toán ngược phân tích hợp số <code>n</code> ra <code>p</code> và <code>q</code> có độ phức tạp rất lớn khi <code>n</code> đủ dài (từ 2048 bit trở lên).</p>
+  <ol>
+    <li><strong>Sinh khóa:</strong> Chọn hai số nguyên tố ngẫu nhiên phân biệt <code>p, q</code>. Tính modulus <code>n = p · q</code> và hàm phi Euler <code>φ(n) = (p − 1)(q − 1)</code>. Chọn số mũ công khai <code>e</code> thỏa <code>1 &lt; e &lt; φ(n)</code> và <code>gcd(e, φ(n)) = 1</code>. Tính khóa bí mật <code>d ≡ e⁻¹ (mod φ(n))</code> bằng thuật toán Euclid mở rộng. Khóa công khai là <code>(n, e)</code>, khóa bí mật là <code>(n, d)</code>.</li>
+    <li><strong>Mã hóa (Textbook RSA):</strong> Với bản rõ dạng số nguyên <code>0 ≤ m &lt; n</code>, tính bản mã <code>c = mᵉ mod n</code> bằng thuật toán Bình phương và Nhân.</li>
+    <li><strong>Giải mã (Textbook RSA):</strong> Tính <code>m = cᵈ mod n</code>. Theo định lý Euler, vì <code>e · d = 1 + k · φ(n)</code> nên <code>cᵈ ≡ m^(1 + k·φ(n)) ≡ m (mod n)</code>.</li>
+    <li><strong>Kiểm tra tính nguyên tố Miller–Rabin:</strong> Viết <code>n − 1 = 2ˢ · d</code> với <code>d</code> lẻ. Với mỗi cơ số ngẫu nhiên <code>a ∈ [2, n − 2]</code>, nếu <code>aᵈ mod n ≠ 1</code> và <code>a^(2ʳ·d) mod n ≠ n − 1</code> với mọi <code>0 ≤ r &lt; s</code> thì <code>n</code> chắc chắn là hợp số. Sau <code>k = 40</code> vòng độc lập, xác suất nhận nhầm hợp số không vượt quá <code>4⁻⁴⁰ ≈ 2⁻⁸⁰</code>.</li>
+  </ol>
+
+  <h2>2.2 Ví dụ tính tay với tham số nhỏ</h2>
+  <p>Để kiểm chứng công thức và đối chiếu với cài đặt chương trình (ca kiểm thử <code>TC02</code> và Phần 1.1 trong <code>main.py</code>), xét cặp số nguyên tố nhỏ <code>p = 61</code>, <code>q = 53</code>:</p>
+  <ul>
+    <li><strong>Bước 1 (Tính n và φ(n)):</strong> <code>n = 61 × 53 = 3233</code>; <code>φ(n) = (61 − 1)(53 − 1) = 60 × 52 = 3120</code>.</li>
+    <li><strong>Bước 2 (Chọn e và tìm d bằng Euclid mở rộng):</strong> Chọn <code>e = 17</code> (có <code>gcd(17, 3120) = 1</code>). Thực hiện chia Euclid:
+      <code>3120 = 183·17 + 9</code>; <code>17 = 1·9 + 8</code>; <code>9 = 1·8 + 1</code>. Thế ngược lại:
+      <code>1 = 9 − 8 = 9 − (17 − 9) = 2·9 − 17 = 2(3120 − 183·17) − 17 = 2·3120 − 367·17</code>.
+      Suy ra <code>d ≡ −367 ≡ 3120 − 367 = 2753 (mod 3120)</code>. Kiểm tra: <code>17 × 2753 = 46801 = 15 × 3120 + 1</code>.</li>
+    <li><strong>Bước 3 (Mã hóa bản rõ m = 65 bằng Bình phương &amp; Nhân):</strong> Vì <code>17 = (10001)₂ = 16 + 1</code>:
+      <code>65¹ = 65</code>; <code>65² = 4225 ≡ 992</code>; <code>65⁴ ≡ 992² ≡ 1152</code>; <code>65⁸ ≡ 1152² ≡ 1456</code>; <code>65¹⁶ ≡ 1456² ≡ 2200 (mod 3233)</code>.
+      Vậy <code>c = 65¹⁷ mod 3233 = (2200 × 65) mod 3233 = 143000 mod 3233 = 2790</code>.</li>
+    <li><strong>Bước 4 (Giải mã):</strong> <code>m' = 2790²⁷⁵³ mod 3233 = 65</code> (khớp hoàn toàn bản rõ gốc).</li>
+  </ul>
+
+  <h2>2.3 Cơ chế 3 tấn công trên Textbook RSA và cơ chế phòng thủ OAEP</h2>
+  <ul>
+    <li><strong>Tấn công 1 (Mũ nhỏ e = 3):</strong> Nếu <code>m³ &lt; n</code>, phép lấy dư modulo không xảy ra nên <code>c = m³</code>; kẻ tấn công lấy căn bậc 3 nguyên chính xác <code>⌊c^(1/3)⌋</code> để khôi phục <code>m</code>. Nếu <code>m³ ≥ n</code> nhưng cùng một bản rõ <code>m</code> được gửi tới 3 người nhận có <code>(n₁, 3), (n₂, 3), (n₃, 3)</code> đôi một nguyên tố cùng nhau, kẻ tấn công dùng Định lý số dư Trung Hoa (CRT) tìm <code>M ≡ cᵢ (mod nᵢ)</code> với <code>M = m³ &lt; n₁n₂n₃</code> rồi lấy căn bậc 3 (<em>Håstad's Broadcast Attack</em>).</li>
+    <li><strong>Tấn công 2 (Dùng chung modulus n):</strong> Nếu cùng bản rõ <code>m</code> được mã hóa bằng <code>(n, e₁)</code> và <code>(n, e₂)</code> thỏa <code>gcd(e₁, e₂) = 1</code>, kẻ tấn công tìm hệ số Bézout <code>s₁e₁ + s₂e₂ = 1</code> và tính <code>m = c₁ˢ¹ · c₂ˢ² mod n</code> (với số mũ âm <code>sᵢ &lt; 0</code>, dùng nghịch đảo modulo <code>(cᵢ⁻¹ mod n)^|sᵢ|</code>) mà không cần khóa bí mật <code>d</code>.</li>
+    <li><strong>Tấn công 3 (Phân tích thừa số khóa ngắn):</strong> Khi độ dài <code>n</code> nhỏ, thuật toán <em>Pollard's Rho (Brent)</em> có độ phức tạp kỳ vọng <code>O(n^(1/4)) = O(2^(b/4))</code> nhanh chóng tìm ra <code>p, q</code>; khi <code>|p − q|</code> nhỏ, thuật toán <em>Fermat</em> tìm <code>a = (p+q)/2, b = (q−p)/2</code> chỉ sau vài bước; khi <code>p − 1</code> chỉ gồm các ước nguyên tố nhỏ (B-smooth), <em>Pollard's p − 1</em> phá được ngay.</li>
+    <li><strong>Phòng thủ RSA-OAEP (RFC 8017):</strong> Trước khi lũy thừa modulo, OAEP sinh ngẫu nhiên <code>seed</code> 32 byte từ <code>secrets.token_bytes(32)</code>, kết hợp mã băm nhãn <code>lHash = SHA256(L)</code> và hàm mặt nạ <code>MGF1-SHA256</code> để tạo khối đệm <code>EM = 0x00 || maskedSeed || maskedDB</code> có độ dài bằng kích thước khóa. Nhờ đó bản mã hoàn toàn ngẫu nhiên (IND-CPA) và phát hiện sửa đổi 1 bit.</li>
+  </ul>
+
+  <h2>2.4 Mô hình mối đe dọa (Threat Model)</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th style="width:24%;">Thành phần Threat Model</th><th>Đặc tả cụ thể cho ĐT08</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Tài sản cần bảo vệ</strong></td><td>Nội dung bản rõ <code>m</code>; khóa bí mật <code>d</code> và hai thừa số nguyên tố bí mật <code>(p, q)</code>.</td></tr>
+      <tr><td><strong>Mục tiêu an toàn</strong></td><td><strong>Bí mật (Confidentiality):</strong> kẻ nghe lén không khôi phục được <code>m</code> từ <code>c</code>; <strong>Toàn vẹn bản mã (CCA/Tamper resistance):</strong> phát hiện và từ chối bản mã bị sửa đổi trước khi trả dữ liệu.</td></tr>
+      <tr><td><strong>Kẻ tấn công biết gì</strong></td><td>Mọi khóa công khai <code>(n, e)</code> (hoặc nhiều khóa công khai cùng <code>e = 3</code> / chung <code>n</code>) và các bản mã <code>c, c₁, c₂, c₃</code> chặn được trên kênh truyền không an toàn.</td></tr>
+      <tr><td><strong>Kẻ tấn công làm được gì</strong></td><td>Thực hiện phân tích toán học (căn bậc 3, CRT, Euclid mở rộng), chạy thuật toán phân tích thừa số trong giới hạn tính toán CPU, chủ động thay đổi 1 byte bản mã trên đường truyền (Active tampering).</td></tr>
+      <tr><td><strong>Ngoài phạm vi</strong></td><td>Tấn công kênh kề vật lý (đo điện năng, thời gian chạy hằng định cấp phần cứng) và tấn công chiếm quyền trực tiếp bộ nhớ máy trạm.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- MỤC 4: THIẾT KẾ -->
+  <h1 class="page-break">3. Thiết kế hệ thống, định dạng dữ liệu và mã giả thuật toán</h1>
+  <h2>3.1 Sơ đồ kiến trúc thành phần</h2>
+  <p>Hệ thống được thiết kế theo mô hình 3 lớp tách biệt, giúp toàn bộ thuật toán mật mã trong <code>src/</code> độc lập hoàn toàn với giao diện người dùng (CLI và Web):</p>
+  <div class="figure">
+    <svg width="640" height="205" viewBox="0 0 640 205" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #ccc; background:#fff;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f3a5f"/>
+        </marker>
+      </defs>
+      <!-- Layer 1: UI / Entrypoints -->
+      <rect x="20" y="16" width="180" height="52" rx="4" fill="#eef2f6" stroke="#1f3a5f" stroke-width="1.3"/>
+      <text x="110" y="38" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#162a45">CLI 1 lệnh (main.py)</text>
+      <text x="110" y="55" font-family="Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#444">python main.py / --interactive</text>
+
+      <rect x="230" y="16" width="180" height="52" rx="4" fill="#eef2f6" stroke="#1f3a5f" stroke-width="1.3"/>
+      <text x="320" y="38" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#162a45">Web Demo (server.py + web/)</text>
+      <text x="320" y="55" font-family="Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#444">TypeScript UI &lt;-&gt; REST JSON</text>
+
+      <rect x="440" y="16" width="180" height="52" rx="4" fill="#eef2f6" stroke="#1f3a5f" stroke-width="1.3"/>
+      <text x="530" y="38" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#162a45">Kiểm thử (tests/)</text>
+      <text x="530" y="55" font-family="Consolas, monospace" font-size="9.5" text-anchor="middle" fill="#444">27 Unit Tests (TC01–TC20 + TV4)</text>
+
+      <!-- Arrows down -->
+      <line x1="110" y1="68" x2="110" y2="95" stroke="#1f3a5f" stroke-width="1.3" marker-end="url(#arr)"/>
+      <line x1="320" y1="68" x2="320" y2="95" stroke="#1f3a5f" stroke-width="1.3" marker-end="url(#arr)"/>
+      <line x1="530" y1="68" x2="530" y2="95" stroke="#1f3a5f" stroke-width="1.3" marker-end="url(#arr)"/>
+
+      <!-- Layer 2: Core Modules -->
+      <rect x="20" y="98" width="142" height="44" rx="4" fill="#f8fafc" stroke="#475569"/>
+      <text x="91" y="118" font-family="Consolas, monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">math_utils.py</text>
+      <text x="91" y="133" font-family="Segoe UI, sans-serif" font-size="9" text-anchor="middle" fill="#555">Miller-Rabin, GCD, Trace</text>
+
+      <rect x="174" y="98" width="142" height="44" rx="4" fill="#f8fafc" stroke="#475569"/>
+      <text x="245" y="118" font-family="Consolas, monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">rsa_core.py</text>
+      <text x="245" y="133" font-family="Segoe UI, sans-serif" font-size="9" text-anchor="middle" fill="#555">Keygen, Textbook RSA</text>
+
+      <rect x="328" y="98" width="142" height="44" rx="4" fill="#f8fafc" stroke="#475569"/>
+      <text x="399" y="118" font-family="Consolas, monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">attacks/* &amp; bench</text>
+      <text x="399" y="133" font-family="Segoe UI, sans-serif" font-size="9" text-anchor="middle" fill="#555">e=3, Common n, Factoring</text>
+
+      <rect x="482" y="98" width="138" height="44" rx="4" fill="#f0fdf4" stroke="#166534"/>
+      <text x="551" y="118" font-family="Consolas, monospace" font-size="10" font-weight="bold" text-anchor="middle" fill="#14532d">rsa_defense.py</text>
+      <text x="551" y="133" font-family="Segoe UI, sans-serif" font-size="9" text-anchor="middle" fill="#166534">RSA-OAEP (RFC 8017)</text>
+
+      <!-- Layer 3: Data & Evidence -->
+      <rect x="20" y="158" width="296" height="34" rx="4" fill="#fffbeb" stroke="#92400e"/>
+      <text x="168" y="179" font-family="Consolas, monospace" font-size="9.8" text-anchor="middle" fill="#78350f">data/demo_keys/*.json &amp; config/benchmark_config.json</text>
+
+      <rect x="328" y="158" width="292" height="34" rx="4" fill="#f8fafc" stroke="#475569"/>
+      <text x="474" y="179" font-family="Consolas, monospace" font-size="9.8" text-anchor="middle" fill="#1f2937">evidence/ (CSV, PNG charts, logs, unittest_pass.png)</text>
+    </svg>
+    <div class="caption">Hình 3.1 — Sơ đồ kiến trúc thành phần 3 lớp của hệ thống ĐT08.</div>
+  </div>
+
+  <h2>3.2 Định dạng lưu trữ khóa thử nghiệm (JSON)</h2>
+  <p>Để tránh viết cứng (hard-code) khóa trong mã nguồn, mọi khóa thử nghiệm được lưu dưới định dạng JSON trong thư mục <code>data/demo_keys/</code> kèm trường cảnh báo rõ ràng (<code>notice</code>) và lưu số nguyên lớn dưới dạng chuỗi thập phân nhằm tránh mất độ chính xác dấu phẩy động:</p>
+<pre>{
+  "notice": "CHỈ DÙNG ĐỂ DEMO - KHÔNG SỬ DỤNG TRONG THỰC TẾ",
+  "label": "rsa_1024_textbook_demo",
+  "bits": 1024,
+  "public_key":  { "n": "&lt;chuỗi số nguyên 1024-bit&gt;", "e": 65537 },
+  "private_key": { "n": "...", "d": "...", "p": "...", "q": "..." }
+}</pre>
+
+  <h2>3.3 Mã giả 3 thuật toán cốt lõi</h2>
+<pre>Thuật toán 1: Bình phương và Nhân — mod_exp(base, exp, mod)
+  1. result &lt;- 1; cur &lt;- base mod mod
+  2. Trong khi exp &gt; 0:
+       Nếu (exp AND 1) == 1 thì result &lt;- (result * cur) mod mod
+       cur &lt;- (cur * cur) mod mod
+       exp &lt;- exp &gt;&gt; 1
+  3. Trả về result                                  // Độ phức tạp: O(log exp) phép nhân
+
+Thuật toán 2: Euclid mở rộng (lặp) — extended_gcd(a, b)
+  1. (old_r, r) &lt;- (a, b); (old_s, s) &lt;- (1, 0); (old_t, t) &lt;- (0, 1)
+  2. Trong khi r != 0:
+       q &lt;- old_r div r
+       (old_r, r) &lt;- (r, old_r - q * r)
+       (old_s, s) &lt;- (s, old_s - q * s)
+       (old_t, t) &lt;- (t, old_t - q * t)
+  3. Chuẩn hóa dấu nếu old_r &lt; 0; Trả về (old_r, old_s, old_t)  // a*old_s + b*old_t = gcd
+
+Thuật toán 3: Kiểm tra nguyên tố Miller–Rabin — is_probable_prime(n, rounds=40)
+  1. Sàng nhanh n với danh sách số nguyên tố nhỏ (2..251).
+  2. Phân tích n - 1 = 2^s * d (với d lẻ).
+  3. Lặp `rounds` lần:
+       Chọn ngẫu nhiên a trong [2, n - 2] bằng secrets.randbelow()
+       x &lt;- mod_exp(a, d, n)
+       Nếu x == 1 hoặc x == n - 1 thì tiếp tục vòng tiếp theo
+       Lặp (s - 1) lần: x &lt;- (x * x) mod n; nếu x == n - 1 thì dừng vòng trong
+       Nếu chưa gặp n - 1 thì trả về False (chắc chắn hợp số)
+  4. Trả về True (xác suất sai số &lt;= 4^(-rounds))</pre>
+
+  <!-- MỤC 5: CÀI ĐẶT VÀ THỰC HÀNH AN TOÀN -->
+  <h1 class="page-break">4. Cài đặt, cấu hình và thực hành lập trình an toàn</h1>
+  <h2>4.1 Phân tách phần tự cài đặt và phần dùng thư viện</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th style="width:30%;">Chức năng / Module</th><th style="width:22%;">Cách thực hiện</th><th>Chi tiết &amp; Phiên bản</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>src/math_utils.py</code></td><td><strong>Tự cài đặt 100%</strong></td><td><code>mod_exp</code>, <code>extended_gcd</code>, <code>mod_inverse</code>, <code>is_probable_prime</code> (Miller–Rabin), <code>generate_prime</code>, <code>integer_nth_root</code>, các hàm <code>*_trace</code>.</td></tr>
+      <tr><td><code>src/rsa_core.py</code></td><td><strong>Tự cài đặt 100%</strong></td><td>Sinh khóa kiểm tra <code>p != q</code> và khoảng cách <code>|p - q|</code>, mã hóa/giải mã Textbook RSA, <code>validate_rsa_params</code>, lưu/nạp JSON.</td></tr>
+      <tr><td><code>src/attacks/*.py</code></td><td><strong>Tự cài đặt 100%</strong></td><td>Tấn công <code>e = 3</code> trực tiếp &amp; Håstad CRT, Common Modulus, Pollard's Rho (Brent), Fermat, Pollard's <code>p - 1</code>, Trial Division.</td></tr>
+      <tr><td><code>src/rsa_defense.py</code></td><td><strong>Tự cài RFC 8017 + Đối chiếu thư viện</strong></td><td>Tự cài OAEP-SHA256 + MGF1 bằng <code>hashlib</code>, <code>secrets</code>, <code>hmac.compare_digest</code>; đối chiếu chéo hai chiều với <code>cryptography &gt;= 42.0</code> (TC16).</td></tr>
+      <tr><td><code>src/benchmark.py</code></td><td><strong>Kết hợp</strong></td><td>Đo thời gian bằng <code>time.perf_counter()</code>, đối chiếu <code>pollard_rho</code> tự cài với <code>sympy &gt;= 1.12</code>, vẽ biểu đồ bằng <code>matplotlib &gt;= 3.8</code>.</td></tr>
+      <tr><td><code>server.py</code> &amp; <code>web/</code></td><td><strong>Thư viện chuẩn + TS</strong></td><td><code>http.server.ThreadingHTTPServer</code> (0 gói ngoài), giao diện TypeScript <code>web/app.ts</code> biên dịch sẵn ra <code>web/app.js</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4.2 Thực hành lập trình an toàn đã áp dụng</h2>
+  <ul>
+    <li><strong>Nguồn ngẫu nhiên mật mã (CSPRNG):</strong> Toàn bộ việc sinh số nguyên tố (<code>secrets.randbits</code>), chọn cơ số Miller–Rabin (<code>secrets.randbelow</code>) và tạo seed 32 byte cho OAEP (<code>secrets.token_bytes</code>) đều dùng module <code>secrets</code>. <strong>Tuyệt đối không sử dụng <code>random</code></strong> vì Mersenne Twister có thể bị dự đoán trạng thái.</li>
+    <li><strong>Không hard-code khóa bí mật:</strong> Khóa thử nghiệm tách riêng ra <code>data/demo_keys/*.json</code> có cảnh báo sử dụng.</li>
+    <li><strong>Giảm rò rỉ thông tin khi giải mã OAEP:</strong> Trong <code>src/rsa_defense.py</code>, hàm <code>oaep_decrypt</code> sử dụng <code>hmac.compare_digest</code> cho phép so sánh băm <code>lHash</code>, duyệt hết phần đệm không dừng sớm theo nhánh và <strong>chỉ trả về một thông báo lỗi chung duy nhất</strong> (<code>"Giải mã OAEP thất bại (bản mã không hợp lệ hoặc sai khóa)."</code>) để tránh lộ nguyên nhân lỗi kiểu Padding Oracle.</li>
+    <li><strong>Xử lý ngoại lệ an toàn:</strong> Mọi đầu vào từ CLI và REST API đều kiểm tra miền giá trị (rỗng, quá dài <code>m &gt;= n</code>, độ dài khóa không hợp lệ, JSON sai) và bắt <code>try/except</code>, không để chương trình dừng đột ngột và không in lộ tham số bí mật <code>p, q, d</code>.</li>
+  </ul>
+
+  <!-- MỤC 6: KIỂM THỬ, TẤN CÔNG THỬ VÀ KẾT QUẢ -->
+  <h1 class="page-break">5. Kiểm thử, tấn công thử, phòng thủ và kết quả thực nghiệm</h1>
+  <h2>5.1 Bảng tổng hợp 27 ca kiểm thử tự động</h2>
+  <p>Nhóm xây dựng <strong>27 ca kiểm thử</strong> (<code>TC01–TC20</code> trong <code>tests/test_rsa.py</code> và 7 ca trong <code>tests/test_tv4.py</code>), vượt yêu cầu tối thiểu 10 ca kiểm thử. Chạy bằng <code>python -m unittest discover -s tests -v</code> đạt <strong>100% PASS</strong> (khi cài đủ <code>cryptography</code>).</p>
+  <table class="data-table">
+    <thead>
+      <tr><th style="width:10%;">Mã TC</th><th style="width:14%;">Nhóm</th><th style="width:44%;">Mô tả ca kiểm thử</th><th style="width:18%;">Kỳ vọng</th><th style="width:14%;">Kết quả</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>TC01</td><td>Chuẩn</td><td><code>mod_exp</code> so khớp hàm chuẩn <code>pow(a, b, n)</code> trên 6 vector</td><td>Khớp 100%</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC02</td><td>Chuẩn</td><td><code>extended_gcd</code> &amp; <code>mod_inverse</code> với ví dụ tính tay (17, 3120)</td><td><code>d = 2753</code></td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC03</td><td>Chuẩn</td><td>Miller–Rabin trên số nguyên tố và hợp số Carmichael (561, 1105, 1729...)</td><td>Loại mọi hợp số</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC04</td><td>Chuẩn</td><td><code>generate_prime</code> đúng độ dài 16, 32, 64, 128, 256 bit</td><td>Đúng bit &amp; nguyên tố</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC05</td><td>Chuẩn</td><td>Sinh khóa 512-bit, mã hóa và giải mã UTF-8</td><td>Khớp bản rõ gốc</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC06</td><td>Tấn công 1A</td><td>Phá Textbook RSA mũ <code>e = 3</code> trực tiếp khi <code>m³ &lt; n</code></td><td>Khôi phục <code>SHORT_E3</code></td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC07</td><td>Tấn công 1B</td><td>Håstad Broadcast Attack bằng CRT trên 3 người nhận (<code>e = 3</code>)</td><td>Khôi phục bản rõ dài</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC08</td><td>Tấn công 2</td><td>Common Modulus Attack cùng <code>n</code>, <code>gcd(e₁, e₂) = 1</code></td><td>Khôi phục không cần <code>d</code></td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC09</td><td>Tấn công 3</td><td>Pollard's Rho khóa 48-bit &amp; Fermat với <code>p, q</code> gần nhau</td><td>Tách đúng <code>p, q</code> &amp; giải mã</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC10</td><td>Phòng thủ</td><td>Trước phòng thủ <code>e=3</code> bị phá; sau RSA-OAEP 2 bản mã khác nhau &amp; chặn <code>e=3</code></td><td>Chặn hoàn toàn</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC11–12</td><td>Biên</td><td>Thông điệp rỗng và thông điệp quá lớn (<code>m &gt;= n</code> / vượt OAEP)</td><td>Ném <code>ValueError</code></td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC13–14</td><td>Lỗi</td><td>Sai khóa, sai nhãn, bản mã rỗng/thiếu byte và sửa 1 byte bản mã OAEP</td><td>Từ chối cùng 1 lỗi chung</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC15</td><td>An toàn</td><td>Lưu &amp; nạp khóa demo qua tệp JSON, không hard-code khóa</td><td>Khớp cặp khóa</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC16</td><td>Chuẩn</td><td>Đối chiếu chéo 2 chiều RSA-OAEP với thư viện chuẩn <code>cryptography</code></td><td>Khớp chuẩn RFC 8017</td><td class="center"><strong>PASS*</strong></td></tr>
+      <tr><td>TC17</td><td>Chuẩn</td><td>3 hàm <code>*_trace</code> của TV2 khớp kết quả hàm chính và ghi đủ bước</td><td>Khớp &amp; có vết</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC18</td><td>Đối chứng</td><td>Tấn công thất bại khi <code>m³ &gt;= n</code> (1 người) và <code>gcd(e₁, e₂) != 1</code></td><td>Trả <code>success=False</code></td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC19</td><td>Tấn công 3</td><td>Fermat phá khóa 64-bit gần nhau &amp; Pollard <code>p−1</code> phá số trơn</td><td>Tìm đúng thừa số</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TC20</td><td>Web API</td><td><code>server.py</code> trả HTTP 200 hợp lệ, 400 đầu vào sai, 404 route lạ</td><td>Đúng mã trạng thái</td><td class="center"><strong>PASS</strong></td></tr>
+      <tr><td>TV4 (7 ca)</td><td>Benchmark</td><td>7 ca kiểm thử <code>test_tv4.py</code> (biên, số chẵn, nguyên tố, ghép mẫu CSV)</td><td>7/7 PASS</td><td class="center"><strong>PASS</strong></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:9.5pt; color:#444;"><em>*Lưu ý: TC16 đạt PASS trên môi trường đã cài <code>cryptography</code> (minh chứng trong <code>evidence/unittest_pass.png</code>) và tự động SKIP an toàn nếu máy chạy chưa cài gói tùy chọn này.</em></p>
+
+  <div class="figure">
+    <img src="../evidence/unittest_pass.png" alt="Kết quả chạy bộ kiểm thử tự động unittest PASS" />
+    <div class="caption">Hình 5.1 — Ảnh chụp minh chứng chạy bộ kiểm thử tự động đạt PASS 100% (lưu tại <code>evidence/unittest_pass.png</code>).</div>
+  </div>
+
+  <h2>5.2 Kết quả 3 tấn công Textbook RSA và so sánh Trước/Sau phòng thủ OAEP</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th style="width:24%;">Kịch bản thử nghiệm</th><th style="width:38%;">Trước phòng thủ (Textbook RSA)</th><th style="width:38%;">Sau phòng thủ (RSA-OAEP + tham số chuẩn)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Tấn công 1: Mũ nhỏ e = 3</strong></td>
+        <td><code>SECRET_E3</code> (<code>m³</code> dài 212 bit &lt; 1024 bit) bị khôi phục tức thì bằng căn bậc 3; bản rõ dài gửi 3 người bị phá bằng Håstad CRT.</td>
+        <td>OAEP đệm đầy 1024/2048 bit bằng seed ngẫu nhiên 32 byte; 2 lần mã hóa sinh 2 bản mã khác nhau &rarr; <strong>cả 2 kịch bản tấn công đều thất bại</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Tấn công 2: Dùng chung modulus n</strong></td>
+        <td>Với <code>e₁ = 17, e₂ = 65537</code> trên cùng <code>n</code>, tìm được <code>s₁ = 30841, s₂ = −8</code> và khôi phục <code>COMMON_MODULUS_LEAKED!</code> không cần <code>d</code>.</td>
+        <td>Mỗi người dùng sinh cặp <code>(p, q)</code> và modulus <code>n</code> độc lập; kết hợp OAEP khiến hai bản mã không còn chung giá trị bản rõ <code>m</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Tấn công 3: Phân tích khóa ngắn</strong></td>
+        <td>Khóa 56-bit bị Pollard's Rho phá trong <code>~3.7 ms</code>; khóa 64-bit có <code>p, q</code> gần nhau bị Fermat phá dưới <code>10 ms</code>.</td>
+        <td>Sử dụng khóa <code>&ge; 2048 bit</code> và ràng buộc khoảng cách <code>|p − q|</code> đủ lớn, khiến phân tích thừa số bất khả thi.</td>
+      </tr>
+      <tr>
+        <td><strong>Sửa 1 byte bản mã</strong></td>
+        <td>Textbook RSA vẫn giải mã ra dữ liệu rác mà không cảnh báo rõ tính toàn vẹn.</td>
+        <td>Lật 1 bit cuối bản mã OAEP bị phát hiện và <strong>từ chối ngay</strong> bằng một thông báo lỗi thống nhất.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5.3 Kết quả đo thời gian phân tích thừa số khóa 32–128 bit</h2>
+  <p>Bảng 5.3 tổng hợp kết quả đo thực tế trên cùng tập khóa mẫu (3 mẫu/mốc bit, timeout 5 giây cho <code>pollard_rho</code>) lưu tại <code>evidence/benchmark_results.csv</code>:</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th class="center">Độ dài khóa (bit)</th>
+        <th class="num">Pollard's Rho TB (s)</th>
+        <th class="center">Trạng thái Rho</th>
+        <th class="num">SymPy factorint TB (s)</th>
+        <th class="center">Trạng thái SymPy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="center">32</td><td class="num">0.000202</td><td class="center">OK (3/3)</td><td class="num">0.001371</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">40</td><td class="num">0.000305</td><td class="center">OK (3/3)</td><td class="num">0.000781</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">48</td><td class="num">0.000713</td><td class="center">OK (3/3)</td><td class="num">0.003656</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">56</td><td class="num">0.003670</td><td class="center">OK (3/3)</td><td class="num">0.008382</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">64</td><td class="num">0.026439</td><td class="center">OK (3/3)</td><td class="num">0.088221</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">72</td><td class="num">0.097164</td><td class="center">OK (3/3)</td><td class="num">0.265387</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">80</td><td class="num">0.182100</td><td class="center">OK (3/3)</td><td class="num">0.097136</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">88</td><td class="num">1.261596</td><td class="center">OK (3/3)</td><td class="num">0.157742</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">96</td><td class="num">3.951698</td><td class="center">PARTIAL (2/3)</td><td class="num">0.281711</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">104</td><td class="num">—</td><td class="center">TIMEOUT (&gt;5s)</td><td class="num">0.625299</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">112</td><td class="num">—</td><td class="center">TIMEOUT (&gt;5s)</td><td class="num">0.778912</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">120</td><td class="num">—</td><td class="center">TIMEOUT (&gt;5s)</td><td class="num">1.282007</td><td class="center">OK (3/3)</td></tr>
+      <tr><td class="center">128</td><td class="num">—</td><td class="center">TIMEOUT (&gt;5s)</td><td class="num">1.226750</td><td class="center">OK (3/3)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="../evidence/factoring_time_chart.png" alt="Biểu đồ thời gian phân tích thừa số khóa RSA 32-128 bit" />
+    <div class="caption">Hình 5.2 — Biểu đồ so sánh thời gian phân tích thừa số khóa RSA theo độ dài 32–128 bit (lưu tại <code>evidence/factoring_time_chart.png</code>).</div>
+  </div>
+
+  <!-- MỤC 7: ĐÁNH GIÁ -->
+  <h1 class="page-break">6. Đánh giá và trả lời câu hỏi trọng tâm</h1>
+  <h2>6.1 Trả lời câu hỏi trọng tâm bằng số liệu thực nghiệm</h2>
+  <p>Từ kết quả thực nghiệm trên 27 ca kiểm thử và dải đo 32–128 bit, nhóm kết luận <strong>4 cách dùng RSA bị phá dù thuật toán toán học cài đặt hoàn toàn đúng</strong>:</p>
+  <ol>
+    <li><strong>Dùng Textbook RSA không có đệm ngẫu nhiên với mũ nhỏ (<code>e = 3</code>):</strong> Phá 100% chỉ trong <code>&lt; 1 ms</code> khi <code>m³ &lt; n</code> hoặc khi gửi cùng thông điệp cho 3 người nhận (Håstad Broadcast CRT).</li>
+    <li><strong>Dùng chung modulus <code>n</code> cho nhiều người dùng với các mũ <code>e₁, e₂</code> nguyên tố cùng nhau:</strong> Khôi phục trực tiếp bản rõ bằng Euclid mở rộng mà không cần tìm <code>p, q</code> hay <code>d</code>.</li>
+    <li><strong>Chọn độ dài khóa quá ngắn:</strong> Thực nghiệm cho thấy khóa <code>32–88 bit</code> bị phá bởi Pollard's Rho thuần Python trong <code>0.2 ms – 1.26 s</code>; ngay cả khóa <strong>128 bit</strong> vẫn bị <code>sympy</code> (kết hợp ECM/SIQS) phân tích chỉ trong trung bình <strong>1.23 giây</strong>. Xu hướng hàm mũ <code>O(2^(b/4))</code> của Pollard's Rho (tăng ~4 lần mỗi khi thêm 8 bit) cho thấy chỉ khóa từ <strong>2048 bit trở lên</strong> mới đảm bảo an toàn thực tế.</li>
+    <li><strong>Sinh hai số nguyên tố <code>p, q</code> quá gần nhau hoặc <code>p − 1</code> trơn:</strong> Bị Fermat phá khóa 64-bit dưới <code>10 ms</code> và Pollard <code>p − 1</code> tách thừa số nhanh chóng dù độ dài khóa lớn.</li>
+  </ol>
+
+  <h2>6.2 Điểm đã làm được, hạn chế, rủi ro còn lại và hướng mở rộng</h2>
+  <ul>
+    <li><strong>Điểm đã làm được:</strong> Hoàn thiện đầy đủ RSA từ đầu bằng <code>secrets</code>, 3 tấn công + kịch bản đối chứng, phòng thủ RSA-OAEP khớp chuẩn RFC 8017, benchmark đủ dải 32–128 bit, 27 unit tests tự động và giao diện Web TypeScript chạy cục bộ 0 thư viện ngoài.</li>
+    <li><strong>Hạn chế và rủi ro an toàn còn lại:</strong> (1) Python là ngôn ngữ thông dịch nên cài đặt OAEP tự viết chưa đảm bảo thời gian thực thi hằng định tuyệt đối (<em>constant-time</em>) để chống tấn công kênh kề thời gian cấp vi mô; (2) Textbook RSA chuyển byte sang số nguyên nên các byte <code>0x00</code> ở đầu không được bảo toàn nếu không dùng OAEP; (3) Quá trình giải mã chưa áp dụng kỹ thuật <em>RSA blinding</em>.</li>
+    <li><strong>Hướng mở rộng:</strong> Bổ sung chữ ký số <strong>RSA-PSS</strong>, tối ưu giải mã bằng CRT kèm <em>blinding</em> chống timing attack, và so sánh hiệu năng với hệ mật đường cong Elliptic (ECDH/ECDSA P-256).</li>
+  </ul>
+
+  <!-- MỤC 8: PHÂN CÔNG VÀ ĐÓNG GÓP -->
+  <h1 class="page-break">7. Phân công công việc và đóng góp của từng thành viên</h1>
+  <h2>7.1 Bảng phân công và xác nhận của nhóm</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:18%;">Thành viên (MSSV)</th>
+        <th style="width:27%;">Công việc chính</th>
+        <th style="width:27%;">Tệp / Hàm phụ trách</th>
+        <th class="center" style="width:10%;">Đóng góp</th>
+        <th class="center" style="width:18%;">Chữ ký xác nhận</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lê Hữu Tài Chinh</strong><br/>3120224019<br/><code>@derustdev</code></td>
+        <td>Trưởng nhóm; kiến trúc hệ thống, CLI 1 lệnh, Backend API, review &amp; merge PR, đóng gói bài nộp.</td>
+        <td><code>main.py</code>, <code>src/main.py</code>, <code>src/rsa_core.py</code>, <code>server.py</code>, <code>README.txt</code></td>
+        <td class="center"><strong>18%</strong></td>
+        <td class="sign-col"></td>
+      </tr>
+      <tr>
+        <td><strong>Nguyễn Tuấn Nhật Thanh</strong><br/>3120224132<br/><code>@NTNThanh0609</code></td>
+        <td>Lõi toán học RSA, 3 hàm vết từng bước, kiểm tra tham số yếu, lý thuyết &amp; ví dụ tính tay.</td>
+        <td><code>src/math_utils.py</code> (<code>*_trace</code>), <code>validate_rsa_params</code>, <code>docs/tv2/</code></td>
+        <td class="center"><strong>16%</strong></td>
+        <td class="sign-col"></td>
+      </tr>
+      <tr>
+        <td><strong>Nguyễn Quốc Tín</strong><br/>3120224145<br/><code>@quoctin88jr</code></td>
+        <td>Tấn công 1 (<code>e=3</code> &amp; Broadcast CRT), Tấn công 2 (Common Modulus), kịch bản đối chứng &amp; Threat Model.</td>
+        <td><code>src/attacks/small_e.py</code>, <code>src/attacks/common_modulus.py</code>, <code>evidence/tv3/</code></td>
+        <td class="center"><strong>16%</strong></td>
+        <td class="sign-col"></td>
+      </tr>
+      <tr>
+        <td><strong>Lê Văn Mạnh</strong><br/>3120224094<br/><code>@let351862-max</code></td>
+        <td>Tấn công 3 (Pollard's Rho, Fermat, Pollard <code>p−1</code>), Benchmark 32–128 bit (<code>pollard_rho</code> vs <code>sympy</code>), 7 tests TV4.</td>
+        <td><code>src/attacks/factoring.py</code>, <code>src/benchmark.py</code>, <code>tests/test_tv4.py</code>, <code>evidence/tv4/</code></td>
+        <td class="center"><strong>17%</strong></td>
+        <td class="sign-col"></td>
+      </tr>
+      <tr>
+        <td><strong>Phan Văn Hợp</strong><br/>3120224064<br/><code>@kurunetwork</code></td>
+        <td>Tối ưu giảm rò rỉ lỗi OAEP, mở rộng bộ kiểm thử lên 20 ca (<code>TC16–TC20</code>), đối chiếu <code>cryptography</code>, ảnh minh chứng.</td>
+        <td><code>src/rsa_defense.py</code>, <code>tests/test_rsa.py</code>, <code>evidence/unittest_pass.png</code></td>
+        <td class="center"><strong>17%</strong></td>
+        <td class="sign-col"></td>
+      </tr>
+      <tr>
+        <td><strong>Lê Dương Hoàng Hải</strong><br/>3120224042<br/><code>@hai2k6it</code></td>
+        <td>Giao diện Web TypeScript tối giản, tích hợp API <code>/api/rsa/trace</code>, nút Copy, tổng biên tập Slide &amp; kiểm thử hiển thị.</td>
+        <td><code>web/app.ts</code>, <code>web/app.js</code>, <code>web/index.html</code>, <code>web/style.css</code></td>
+        <td class="center"><strong>16%</strong></td>
+        <td class="sign-col"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7.2 Nhật ký làm việc theo tuần &amp; Lịch sử Git</h2>
+  <ul>
+    <li><strong>Tuần 1 (02/12 – 06/12/2026):</strong> Khởi tạo kho GitHub <code>derustdev/atttnhom6</code>, chốt kiến trúc ĐT08, cài đặt xong lõi RSA (Miller–Rabin, Euclid mở rộng, Square-and-Multiply), 3 tấn công cơ bản, phòng thủ OAEP và 15 ca kiểm thử nền; TV5 tối ưu thông báo lỗi chung OAEP qua PR #2.</li>
+    <li><strong>Tuần 2 (13/12 – 18/12/2026):</strong> Phân chia 5 nhánh độc lập trên GitHub. TV3 hoàn thiện kịch bản đối chứng tấn công 1 &amp; 2 (PR #3); TV5 mở rộng bộ kiểm thử lên 20 ca <code>TC16–TC20</code> (PR #4 &amp; PR #6); TV4 cài đặt Pollard <code>p−1</code>, Fermat và chạy benchmark 32–128 bit đối chiếu <code>sympy</code> (PR #5); TV2 hoàn thiện các hàm <code>*_trace</code> và kiểm tra tham số (PR #7).</li>
+    <li><strong>Tuần 3 (19/12 – 22/12/2026):</strong> Merge sạch toàn bộ các nhánh vào <code>main</code> (27/27 tests OK); hoàn thiện giao diện Web TypeScript tối giản, tích hợp API <code>/api/rsa/trace</code> và rà soát khả năng truy cập (ARIA tabs, focus ring, full hex disclosure); tổng hợp <code>BaoCao.pdf</code>, <code>Slide.pdf</code> và diễn tập thuyết trình.</li>
+  </ul>
+<pre>Trích đoạn lịch sử Git (git log --oneline):
+0514c36 | 2026-12-20 | Lê Hữu Tài Chinh        | polish(web): unslop UI - ARIA tabs, URL hash, focus rings
+73b5337 | 2026-12-20 | Lê Hữu Tài Chinh        | feat(tv6): giao dien TypeScript toi gian, API /api/rsa/trace
+5ca6872 | 2026-12-18 | Nguyen Tuan Nhat Thanh  | feat(tv2): implement RSA math traces, parameter validation
+9e7ec81 | 2026-12-18 | Phan Van Hop            | docs(tv5): cap nhat minh chung test theo main sau khi TV4 merge
+8d83ec4 | 2026-12-18 | 3120224094_manh         | feat(tv4): hoan thien Factoring, Benchmark, 7 test cases
+2e03000 | 2026-12-17 | Phan Van Hop            | feat(tv5): bo sung TC16-TC20, anh minh chung va bao cao TV5
+da2d742 | 2026-12-17 | Nguyen Quoc Tin         | docs(tv3): add personal RSA security report (PR #3)</pre>
+
+  <!-- MỤC 9: TÀI LIỆU THAM KHẢO & KHAI BÁO AI -->
+  <h1>8. Tài liệu tham khảo và khai báo sử dụng công cụ AI</h1>
+  <h2>8.1 Tài liệu tham khảo (Chuẩn IEEE)</h2>
+  <ol>
+    <li>M. Stamp, <em>Information Security: Principles and Practice</em>, 2nd ed., Chapter 4: Public Key Cryptography (RSA), Hoboken, NJ, USA: John Wiley &amp; Sons, 2011.</li>
+    <li>K. Moriarty, B. Kaliski, J. Jonsson, and A. Rusch, "PKCS #1: RSA Cryptography Specifications Version 2.2," IETF <em>RFC 8017</em>, Nov. 2016. [Online]. Available: https://datatracker.ietf.org/doc/html/rfc8017</li>
+    <li>E. Barker, L. Chen, A. Roginsky, A. Vassilev, R. Davis, and S. Simon, "Recommendation for Pair-Wise Key-Establishment Using Integer Factorization Cryptography," <em>NIST Special Publication 800-56B Rev. 2</em>, Mar. 2019.</li>
+    <li>D. Boneh, "Twenty Years of Attacks on the RSA Cryptosystem," <em>Notices of the American Mathematical Society</em>, vol. 46, no. 2, pp. 203–213, Feb. 1999.</li>
+    <li>J. M. Pollard, "A Monte Carlo method for factorization," <em>BIT Numerical Mathematics</em>, vol. 15, no. 3, pp. 331–334, Sep. 1975.</li>
+    <li>Python Software Foundation, "secrets — Generate secure random numbers for managing secrets," <em>Python 3.13 Documentation</em>. [Online]. Available: https://docs.python.org/3/library/secrets.html</li>
+  </ol>
+
+  <h2>8.2 Khai báo sử dụng công cụ AI</h2>
+  <p>
+    Nhóm có sử dụng trợ lý AI (Antigravity / Gemini) làm công cụ hỗ trợ trong quá trình thực hiện đồ án ở các khâu:
+    (1) gợi ý cấu trúc thư mục theo yêu cầu bài nộp và khung mã nguồn mẫu ban đầu;
+    (2) hỗ trợ rà soát chất lượng mã nguồn, kiểm tra lỗi truy cập giao diện Web TypeScript (ARIA, focus, bảng số liệu);
+    (3) hỗ trợ tổng hợp cấu trúc báo cáo và slide trình bày.
+    Toàn bộ mã nguồn đã được các thành viên trực tiếp đọc hiểu, bổ sung, tự chạy thực nghiệm, kiểm thử 27 ca kiểm thử trên máy cục bộ và chịu trách nhiệm hoàn toàn về tính chính xác khi vấn đáp trực tiếp với giảng viên.
+  </p>
+</body>
+</html>

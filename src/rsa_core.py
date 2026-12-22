@@ -1,6 +1,6 @@
 """
 Tệp: src/rsa_core.py
-Tác giả: Lê Hữu Tài Chinh (@derustdev) - TV1 & Nguyễn Tuấn Nhật Thanh (@NTNThanh0609) - TV2, Nhóm 06 (ĐT08)
+Tác giả: Lê Hữu Tài Chinh - 3120224019 (@derustdev) & Nguyễn Tuấn Nhật Thanh - 3120224132 (@NTNThanh0609) - Nhóm 06 (ĐT08)
 Mô tả:
     Cài đặt hệ mật Textbook RSA từ đầu (sinh khóa, mã hóa, giải mã, lưu/nạp khóa JSON)
     dựa hoàn toàn trên các thuật toán tự cài trong `math_utils.py`.

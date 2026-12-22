@@ -1,6 +1,6 @@
 /**
  * Tệp: web/app.ts
- * Tác giả: @hai2k6it - TV6, Nhóm 06 (ĐT08)
+ * Tác giả: Lê Dương Hoàng Hải - 3120224042 (@hai2k6it) - TV6, Nhóm 06 (ĐT08)
  * Mô tả:
  *   Điều khiển bàn thực nghiệm RSA bằng TypeScript:
  *   - Điều hướng ARIA Tabs hỗ trợ phím mũi tên & lưu trạng thái trên URL hash

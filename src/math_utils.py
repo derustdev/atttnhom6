@@ -1,6 +1,6 @@
 """
 Tệp: src/math_utils.py
-Tác giả: Nguyễn Tuấn Nhật Thanh (@NTNThanh0609) - TV2, Nhóm 06 (ĐT08)
+Tác giả: Nguyễn Tuấn Nhật Thanh - 3120224132 (@NTNThanh0609) - TV2, Nhóm 06 (ĐT08)
 Mô tả:
     Cài đặt từ đầu các thuật toán số học cốt lõi cho hệ mật RSA:
     1. Bình phương và nhân (Square-and-Multiply) cho lũy thừa modulo.

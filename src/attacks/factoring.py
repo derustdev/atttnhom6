@@ -1,6 +1,6 @@
 """
 Tệp: src/attacks/factoring.py
-Tác giả: Lê Văn Mạnh (@let351862-max) - TV4, Nhóm 06 (ĐT08)
+Tác giả: Lê Văn Mạnh - 3120224094 (@let351862-max) - TV4, Nhóm 06 (ĐT08)
 MSSV: 3120224094
 Lớp: 24CNTT1
 Mô tả:

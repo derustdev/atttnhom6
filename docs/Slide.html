@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Slide Thuyết trình ĐT08 - Nhóm 06 - ATTT (31221010)</title>
+  <style>
+    @page {
+      size: 297mm 167mm;
+      margin: 0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #161817;
+      background: #f7f7f5;
+    }
+    .slide {
+      width: 297mm;
+      height: 167mm;
+      padding: 14mm 18mm 12mm;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f7f7f5;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #1f2421;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .kicker {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1f3a5f;
+      letter-spacing: 0.04em;
+    }
+    .slide-num {
+      font-family: Consolas, monospace;
+      font-size: 10pt;
+      color: #555;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1 {
+      font-size: 28pt;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: #111827;
+    }
+    h2 {
+      font-size: 20pt;
+      margin: 0 0 12px;
+      color: #162a45;
+    }
+    h3 {
+      font-size: 13.5pt;
+      margin: 0 0 6px;
+      color: #1f3a5f;
+    }
+    p { margin: 5px 0; font-size: 13pt; line-height: 1.5; }
+    ul, ol { margin: 6px 0 0 22px; padding: 0; font-size: 13pt; line-height: 1.55; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: Consolas, monospace;
+      font-size: 11.5pt;
+      background: #e9ecef;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14mm;
+      align-items: start;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8mm;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-top: 3px solid #1f3a5f;
+      padding: 12px 14px;
+    }
+    .panel.danger { border-top-color: #991b1b; }
+    .panel.safe { border-top-color: #14532d; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid #9ca3af;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th { background: #eef2f6; font-weight: 700; }
+    .num { text-align: right; font-family: Consolas, monospace; }
+    .img-fit {
+      max-width: 100%;
+      max-height: 98mm;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      display: block;
+      margin: 0 auto;
+    }
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5pt;
+      color: #4b5563;
+      border-top: 1px solid #d1d5db;
+      padding-top: 6px;
+      margin-top: 8px;
+    }
+    .quote-box {
+      background: #fff;
+      border-left: 5px solid #1f3a5f;
+      padding: 14px 18px;
+      font-size: 16pt;
+      font-weight: 600;
+      margin: 12px 0;
+    }
+    .cover-slide {
+      background: #ffffff;
+      border-left: 10mm solid #162a45;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: BÌA -->
+  <section class="slide cover-slide">
+    <div class="slide-top">
+      <span class="kicker">AN TOÀN THÔNG TIN (31221010) · ĐỒ ÁN CUỐI KỲ A3.1</span>
+      <span class="slide-num">NHÓM 06 / ĐT08</span>
+    </div>
+    <div class="slide-body">
+      <h1>Cài đặt RSA từ đầu và các tấn công RSA "Sách giáo khoa"</h1>
+      <div class="quote-box">Câu hỏi trọng tâm: "Những cách dùng RSA nào bị phá dù thuật toán đúng?"</div>
+      <table style="margin-top:10px;">
+        <thead>
+          <tr><th>STT</th><th>MSSV</th><th>Họ và tên</th><th>GitHub</th><th>Phần trình bày</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>3120224019</td><td><strong>Lê Hữu Tài Chinh</strong> (Trưởng nhóm)</td><td><code>@derustdev</code></td><td>Bài toán, Kiến trúc &amp; Kết luận</td></tr>
+          <tr><td>2</td><td>3120224132</td><td>Nguyễn Tuấn Nhật Thanh</td><td><code>@NTNThanh0609</code></td><td>Lõi RSA &amp; Ví dụ tính tay</td></tr>
+          <tr><td>3</td><td>3120224145</td><td>Nguyễn Quốc Tín</td><td><code>@quoctin88jr</code></td><td>Threat Model, Tấn công 1 &amp; 2</td></tr>
+          <tr><td>4</td><td>3120224094</td><td>Lê Văn Mạnh</td><td><code>@let351862-max</code></td><td>Tấn công 3 &amp; Benchmark 32–128 bit</td></tr>
+          <tr><td>5</td><td>3120224064</td><td>Phan Văn Hợp</td><td><code>@kurunetwork</code></td><td>Phòng thủ OAEP &amp; 27 Test Cases</td></tr>
+          <tr><td>6</td><td>3120224042</td><td>Lê Dương Hoàng Hải</td><td><code>@hai2k6it</code></td><td>Demo trực tiếp Giao diện Web</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-foot">
+      <span>Repo: https://github.com/derustdev/atttnhom6</span>
+      <span>Slide 01 / 12 · Thời lượng: 10 phút</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: GIỚI THIỆU -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">01 · GIỚI THIỆU BÀI TOÁN &amp; PHẠM VI</span>
+      <span class="slide-num">TV1: Lê Hữu Tài Chinh</span>
+    </div>
+    <div class="slide-body">
+      <h2>Mục tiêu &amp; 3 công việc bắt buộc của ĐT08</h2>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>1. Cài đặt RSA từ đầu</h3>
+          <p>Tự cài Miller–Rabin (40 vòng), Euclid mở rộng, Bình phương &amp; Nhân bằng <code>secrets</code> (không dùng <code>random</code>) kèm chế độ vết từng bước.</p>
+        </div>
+        <div class="panel danger">
+          <h3>2. Tái hiện 3 tấn công</h3>
+          <p>Phá Textbook RSA ở 3 kịch bản: mũ nhỏ <code>e = 3</code> (+ Håstad CRT), dùng chung modulus <code>n</code>, và phân tích thừa số khóa ngắn.</p>
+        </div>
+        <div class="panel safe">
+          <h3>3. Đo 32–128 bit &amp; Phòng thủ</h3>
+          <p>Đo thời gian phá khóa 32–128 bit (<code>pollard_rho</code> vs <code>sympy</code>), đối chứng phòng thủ <strong>RSA-OAEP (RFC 8017)</strong> và 27 unit tests.</p>
+        </div>
+      </div>
+      <p style="margin-top:14px;"><strong>Nguyên tắc đạo đức:</strong> Mọi khóa đều sinh riêng trong <code>data/demo_keys/</code> (ghi rõ chỉ dùng cho demo), không hard-code khóa bí mật, chỉ thực nghiệm cục bộ.</p>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (RSA)</span>
+      <span>Slide 02 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: KIẾN TRÚC -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">02 · KIẾN TRÚC HỆ THỐNG</span>
+      <span class="slide-num">TV1: Lê Hữu Tài Chinh</span>
+    </div>
+    <div class="slide-body">
+      <h2>Thiết kế tách lớp 3 tầng — Chạy bằng 1 lệnh duy nhất</h2>
+      <div class="grid-2">
+        <div>
+          <ul>
+            <li><strong>Tầng lõi mật mã (<code>src/</code>):</strong> <code>math_utils.py</code>, <code>rsa_core.py</code>, <code>rsa_defense.py</code>, <code>attacks/*</code>, <code>benchmark.py</code>.</li>
+            <li><strong>Tầng giao tiếp:</strong>
+              <ul>
+                <li><code>python main.py</code>: chạy trọn bộ CLI &amp; xuất <code>evidence/</code>.</li>
+                <li><code>python server.py</code>: Web Demo cục bộ bằng TypeScript (0 gói ngoài).</li>
+              </ul>
+            </li>
+            <li><strong>Tầng kiểm chứng:</strong> <code>tests/</code> (27 unit tests) + <code>evidence/</code> (CSV, biểu đồ PNG, log, ảnh chụp).</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Lợi ích kiến trúc</h3>
+          <ul>
+            <li>Dễ chia 6 nhánh độc lập trên GitHub, <strong>0 xung đột khi merge</strong>.</li>
+            <li>Máy chấm chỉ cần Python chuẩn để chạy CLI, Web và 27 tests.</li>
+            <li>Dễ đổi tham số trực tiếp khi giảng viên vấn đáp.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (RSA)</span>
+      <span>Slide 03 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: LÕI TOÁN HỌC -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">03 · CÀI ĐẶT RSA TỪ ĐẦU</span>
+      <span class="slide-num">TV2: Nguyễn Tuấn Nhật Thanh</span>
+    </div>
+    <div class="slide-body">
+      <h2>Ba thuật toán cốt lõi trong <code>src/math_utils.py</code></h2>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>Miller–Rabin (40 vòng)</h3>
+          <p>Phân tích <code>n − 1 = 2ˢ · d</code>. Chọn cơ số bằng <code>secrets.randbelow</code>. Xác suất sai số <code>&le; 4⁻⁴⁰</code>; loại sạch hợp số Carmichael (561, 1105, 1729).</p>
+        </div>
+        <div class="panel">
+          <h3>Euclid mở rộng</h3>
+          <p>Phiên bản lặp (tránh tràn stack với số 2048 bit) tìm <code>a·x + b·y = gcd(a, b)</code> để tính khóa bí mật <code>d = e⁻¹ mod φ(n)</code>.</p>
+        </div>
+        <div class="panel">
+          <h3>Bình phương &amp; Nhân</h3>
+          <p>Duyệt từng bit nhị phân của số mũ để tính <code>mᵉ mod n</code> và <code>cᵈ mod n</code> trong <code>O(log e)</code> phép nhân modulo.</p>
+        </div>
+      </div>
+      <p style="margin-top:12px;">Bổ sung thêm 3 hàm vết (<code>mod_exp_trace</code>, <code>extended_gcd_trace</code>, <code>miller_rabin_trace</code>) và <code>validate_rsa_params()</code> cảnh báo khóa yếu.</p>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (RSA)</span>
+      <span>Slide 04 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: VÍ DỤ TÍNH TAY -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">04 · KIỂM CHỨNG TÍNH TAY THAM SỐ NHỎ</span>
+      <span class="slide-num">TV2: Nguyễn Tuấn Nhật Thanh</span>
+    </div>
+    <div class="slide-body">
+      <h2>Ví dụ tính tay: <code>p = 61, q = 53, e = 17, m = 65</code></h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Các bước tính khóa</h3>
+          <ol>
+            <li><code>n = 61 × 53 = 3233</code></li>
+            <li><code>φ(n) = 60 × 52 = 3120</code></li>
+            <li>Euclid mở rộng cho <code>(17, 3120)</code>:<br/><code>1 = 2·3120 − 367·17</code></li>
+            <li><code>d = −367 mod 3120 = 2753</code><br/>(Kiểm tra: <code>17 × 2753 = 15 × 3120 + 1</code>)</li>
+          </ol>
+        </div>
+        <div class="panel safe">
+          <h3>Mã hóa &amp; Giải mã</h3>
+          <ol>
+            <li><code>17 = (10001)₂ = 16 + 1</code></li>
+            <li><code>65² ≡ 992</code>, <code>65⁴ ≡ 1152</code>, <code>65⁸ ≡ 1456</code>, <code>65¹⁶ ≡ 2200 (mod 3233)</code></li>
+            <li>Mã hóa: <code>c = 2200 × 65 mod 3233 = 2790</code></li>
+            <li>Giải mã: <code>2790²⁷⁵³ mod 3233 = 65</code> (Khớp 100%)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (RSA)</span>
+      <span>Slide 05 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: THREAT MODEL -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">05 · MÔ HÌNH MỐI ĐE DỌA (THREAT MODEL)</span>
+      <span class="slide-num">TV3: Nguyễn Quốc Tín</span>
+    </div>
+    <div class="slide-body">
+      <h2>Tài sản, mục tiêu an toàn và năng lực kẻ tấn công</h2>
+      <table>
+        <thead>
+          <tr><th style="width:26%;">Yếu tố</th><th>Mô tả trong bối cảnh ĐT08</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tài sản cần bảo vệ</strong></td><td>Bản rõ <code>m</code>, khóa bí mật <code>d</code> và hai thừa số bí mật <code>(p, q)</code>.</td></tr>
+          <tr><td><strong>Mục tiêu an toàn</strong></td><td><strong>Bí mật</strong> (không khôi phục được <code>m</code> từ <code>c</code>) và <strong>Toàn vẹn bản mã</strong> (phát hiện sửa 1 bit).</td></tr>
+          <tr><td><strong>Kẻ tấn công biết gì</strong></td><td>Khóa công khai <code>(n, e)</code> (nhiều khóa cùng <code>e=3</code> hoặc chung <code>n</code>) và các bản mã chặn được trên mạng.</td></tr>
+          <tr><td><strong>Kẻ tấn công làm được gì</strong></td><td>Khai thác toán học (căn bậc 3, CRT, Euclid mở rộng), chạy phân tích thừa số khóa ngắn, chủ động sửa 1 byte bản mã.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (RSA)</span>
+      <span>Slide 06 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: TẤN CÔNG 1 & 2 -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">06 · TẤN CÔNG 1 &amp; TẤN CÔNG 2 TRÊN TEXTBOOK RSA</span>
+      <span class="slide-num">TV3: Nguyễn Quốc Tín</span>
+    </div>
+    <div class="slide-body">
+      <h2>Phá bản rõ không cần khóa bí mật <code>d</code> (dù <code>n</code> dài 1024 bit)</h2>
+      <div class="grid-2">
+        <div class="panel danger">
+          <h3>Tấn công 1: Mũ nhỏ <code>e = 3</code></h3>
+          <ul>
+            <li><strong>1A (Trực tiếp):</strong> Khi <code>m³ &lt; n</code>, phép mod không xảy ra &rarr; lấy căn bậc 3 nguyên <code>⌊c^(1/3)⌋</code> khôi phục ngay <code>SECRET_E3</code>.</li>
+            <li><strong>1B (Håstad Broadcast):</strong> Dù <code>m³ &ge; n</code>, gửi cùng <code>m</code> cho 3 người có <code>(n₁,3), (n₂,3), (n₃,3)</code> &rarr; dùng <strong>CRT</strong> ghép <code>m³</code> rồi lấy căn bậc 3.</li>
+            <li><strong>Đối chứng:</strong> <code>m³ &ge; n</code> với chỉ 1 người nhận &rarr; không phá trực tiếp được.</li>
+          </ul>
+        </div>
+        <div class="panel danger">
+          <h3>Tấn công 2: Dùng chung Modulus <code>n</code></h3>
+          <ul>
+            <li>Hai bản mã <code>c₁ = mᵉ¹ mod n</code>, <code>c₂ = mᵉ² mod n</code> với <code>gcd(e₁, e₂) = 1</code>.</li>
+            <li>Tìm <code>s₁e₁ + s₂e₂ = 1</code> bằng Euclid mở rộng (ví dụ <code>e₁=17, e₂=65537 &rArr; s₁=30841, s₂=−8</code>).</li>
+            <li>Tính <code>m = c₁ˢ¹ · c₂ˢ² mod n</code> (xử lý số mũ âm bằng nghịch đảo modulo) &rarr; lộ <code>COMMON_MODULUS_LEAKED!</code>.</li>
+            <li><strong>Đối chứng:</strong> Khi <code>gcd(e₁, e₂) != 1</code> &rarr; tấn công thất bại.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (RSA)</span>
+      <span>Slide 07 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: TẤN CÔNG 3 -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">07 · TẤN CÔNG 3: PHÂN TÍCH THỪA SỐ KHÓA NGẮN</span>
+      <span class="slide-num">TV4: Lê Văn Mạnh</span>
+    </div>
+    <div class="slide-body">
+      <h2>Bốn thuật toán phân tích <code>n = p · q</code> trong <code>src/attacks/factoring.py</code></h2>
+      <div class="grid-2">
+        <div class="panel danger">
+          <h3>Thuật toán tổng quát</h3>
+          <ul>
+            <li><strong>Pollard's Rho (Brent):</strong> Độ phức tạp kỳ vọng <code>O(n^(1/4)) = O(2^(b/4))</code>; phá khóa 56-bit trong <code>~3.7 ms</code>, 88-bit trong <code>~1.26 s</code>.</li>
+            <li><strong>SymPy <code>factorint</code> (ECM/SIQS):</strong> Phá thực tế khóa <strong>128-bit</strong> chỉ trong trung bình <strong>1.23 giây</strong>.</li>
+            <li><strong>Trial Division:</strong> Dùng đối chiếu cho khóa rất nhỏ.</li>
+          </ul>
+        </div>
+        <div class="panel danger">
+          <h3>Thuật toán khai thác khóa sinh kém</h3>
+          <ul>
+            <li><strong>Fermat Factorization:</strong> Khi <code>|p − q|</code> nhỏ, phá khóa 64-bit chỉ dưới <strong>10 ms</strong>.</li>
+            <li><strong>Pollard's <code>p − 1</code>:</strong> Phá nhanh nếu <code>p − 1</code> chỉ gồm các ước nguyên tố nhỏ (B-smooth).</li>
+            <li><strong>Bài học:</strong> Phải dùng khóa <code>&ge; 2048 bit</code> và đảm bảo khoảng cách <code>|p − q|</code> đủ lớn.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (RSA)</span>
+      <span>Slide 08 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: BENCHMARK 32-128 BIT -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">08 · KẾT QUẢ ĐO THỜI GIAN PHÂN TÍCH THỪA SỐ (32–128 BIT)</span>
+      <span class="slide-num">TV4: Lê Văn Mạnh</span>
+    </div>
+    <div class="slide-body">
+      <img class="img-fit" src="../evidence/factoring_time_chart.png" alt="Biểu đồ Benchmark 32-128 bit" />
+      <p style="text-align:center; margin-top:8px; font-size:11.5pt;">
+        <strong>Pollard's Rho:</strong> 32-bit <code>0.20 ms</code> &rarr; 64-bit <code>26.4 ms</code> &rarr; 88-bit <code>1.26 s</code> &rarr; 96-bit <code>3.95 s</code> &rarr; 104–128 bit <code>TIMEOUT (&gt;5s)</code>.
+        &nbsp;|&nbsp; <strong>SymPy:</strong> 128-bit chỉ <code>1.23 s</code>.
+      </p>
+    </div>
+    <div class="slide-foot">
+      <span>Nguồn: evidence/benchmark_results.csv &amp; factoring_time_chart.png</span>
+      <span>Slide 09 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: PHÒNG THỦ OAEP -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">09 · PHÒNG THỦ BẰNG RSA-OAEP &amp; THỰC HÀNH AN TOÀN</span>
+      <span class="slide-num">TV5: Phan Văn Hợp</span>
+    </div>
+    <div class="slide-body">
+      <h2>Vì sao RSA-OAEP (RFC 8017) chặn đứng các tấn công Textbook RSA?</h2>
+      <div class="grid-2">
+        <div class="panel safe">
+          <h3>Cơ chế RSA-OAEP (SHA-256 + MGF1)</h3>
+          <ul>
+            <li>Mỗi lần mã hóa trộn <strong>32 byte seed ngẫu nhiên</strong> từ <code>secrets.token_bytes(32)</code> &rarr; cùng 1 bản rõ sinh <strong>2 bản mã khác hẳn nhau</strong> (IND-CPA).</li>
+            <li>Đệm đầy kích thước khóa &rarr; triệt tiêu tấn công <code>e = 3</code> và Håstad Broadcast.</li>
+            <li>Lật 1 bit bản mã &rarr; kiểm tra <code>lHash</code> bằng <code>hmac.compare_digest</code> phát hiện và <strong>từ chối ngay</strong>.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Thực hành lập trình an toàn</h3>
+          <ul>
+            <li><strong>100% dùng <code>secrets</code></strong>, tuyệt đối không dùng <code>random</code>.</li>
+            <li><strong>Không hard-code khóa</strong> (lưu riêng trong <code>data/demo_keys/</code>).</li>
+            <li><strong>Một thông báo lỗi chung</strong> khi giải mã OAEP thất bại &rarr; tránh lộ Padding Oracle.</li>
+            <li>Khuyến nghị thực tế: <code>OAEP + e = 65537 + khóa &ge; 2048 bit + modulus riêng</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (RSA)</span>
+      <span>Slide 10 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: 27 TEST CASES -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">10 · KIỂM THỬ TỰ ĐỘNG (27 TEST CASES)</span>
+      <span class="slide-num">TV5: Phan Văn Hợp</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <h3>Phủ đủ 100% tiêu chí Rubric</h3>
+          <ul>
+            <li><strong>Chuẩn (TC01–TC05, TC16–TC17):</strong> khớp <code>pow()</code>, ví dụ tính tay, Carmichael, đối chiếu chéo <code>cryptography</code>, các hàm <code>*_trace</code>.</li>
+            <li><strong>Tấn công &amp; Phòng thủ (TC06–TC10, TC18–TC19):</strong> đủ 3 tấn công + đối chứng thất bại + trước/sau OAEP.</li>
+            <li><strong>Biên, Lỗi &amp; API (TC11–TC15, TC20 + 7 test TV4):</strong> rỗng, <code>m &ge; n</code>, sai khóa, sửa 1 byte, HTTP 200/400/404.</li>
+          </ul>
+        </div>
+        <div>
+          <img class="img-fit" src="../evidence/unittest_pass.png" alt="Minh chứng chạy unittest PASS" />
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Lệnh chạy: python -m unittest discover -s tests -v</span>
+      <span>Slide 11 / 12</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: DEMO TRỰC TIẾP & KẾT LUẬN -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">11 · DEMO TRỰC TIẾP &amp; KẾT LUẬN</span>
+      <span class="slide-num">TV6: Lê Dương Hoàng Hải &amp; TV1</span>
+    </div>
+    <div class="slide-body">
+      <h2>Demo trực tiếp trên Web (<code>http://127.0.0.1:8000</code>) &amp; Kết luận</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Kịch bản Demo trực tiếp (2,5 phút)</h3>
+          <ol>
+            <li><strong>Tab 2 (Vết từng bước):</strong> Miller–Rabin phát hiện hợp số Carmichael <code>561</code>.</li>
+            <li><strong>Tab 3 (Ba tấn công):</strong> Phá <code>SECRET_E3</code> (<code>e=3</code>) và phá khóa 48-bit trong vài ms.</li>
+            <li><strong>Tab 4 (Phòng thủ OAEP):</strong> 2 bản mã khác nhau, chặn <code>e=3</code>, lật 1 bit bị từ chối.</li>
+            <li><strong>Tab 5 (Benchmark &amp; Tests):</strong> Biểu đồ 32–128 bit &amp; chạy 27 tests.</li>
+          </ol>
+        </div>
+        <div class="panel safe">
+          <h3>Trả lời câu hỏi trọng tâm</h3>
+          <p>Dù thuật toán RSA đúng, hệ thống <strong>vẫn bị phá</strong> nếu:</p>
+          <ul>
+            <li>Không dùng đệm ngẫu nhiên (Textbook RSA) với <code>e = 3</code>.</li>
+            <li>Dùng chung modulus <code>n</code> giữa nhiều người dùng.</li>
+            <li>Chọn khóa ngắn (<code>&le; 128 bit</code> phá trong ~1 giây) hoặc <code>p, q</code> gần nhau.</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>Cảm ơn thầy và các bạn đã lắng nghe!</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Nhóm 06 — Đề tài 08 (ĐT08) · Sẵn sàng vấn đáp</span>
+      <span>Slide 12 / 12</span>
+    </div>
+  </section>
+
+</body>
+</html>

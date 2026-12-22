@@ -1,6 +1,6 @@
 """
 Tệp: src/benchmark.py
-Tác giả: Lê Văn Mạnh (@let351862-max) - TV4, Nhóm 06 (ĐT08)
+Tác giả: Lê Văn Mạnh - 3120224094 (@let351862-max) - TV4, Nhóm 06 (ĐT08)
 MSSV: 3120224094
 Lớp: 24CNTT1
 So sánh TV4: python -m src.benchmark (ghi riêng vào evidence/tv4/).
