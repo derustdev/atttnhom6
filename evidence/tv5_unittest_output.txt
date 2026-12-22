@@ -31,7 +31,7 @@ TC15 (An toàn): Lưu và nạp khóa demo qua JSON hoạt động chính xác, 
 test_tc16_oaep_cross_check_with_cryptography_library (test_rsa.TestDT08RSA.test_tc16_oaep_cross_check_with_cryptography_library)
 TC16 (Chuẩn): RSA-OAEP tự cài khớp thư viện chuẩn `cryptography` theo cả hai chiều (RFC 8017). ... ok
 test_tc17_trace_functions_match_main_functions (test_rsa.TestDT08RSA.test_tc17_trace_functions_match_main_functions)
-TC17 (Chuẩn): Các hàm *_trace của TV2 trả kết quả khớp hàm chính và có ghi lại từng bước. ... skipped 'Nhánh TV2 (mod_exp_trace / extended_gcd_trace / miller_rabin_trace) chưa được merge.'
+TC17 (Chuẩn): Các hàm *_trace của TV2 trả kết quả khớp hàm chính và có ghi lại từng bước. ... ok
 test_tc18_attack_failure_scenarios (test_rsa.TestDT08RSA.test_tc18_attack_failure_scenarios)
 TC18 (Tấn công thất bại): e = 3 khi m^3 >= n và common modulus khi gcd(e1, e2) != 1 đều không phá được. ... ============================================================
 TV3 - DEMO SMALL-E COMPARISON
@@ -159,6 +159,6 @@ test_skipped (test_tv4.TestTV4.test_skipped) ... ok
 test_small_factor (test_tv4.TestTV4.test_small_factor) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 2.994s
+Ran 27 tests in 2.144s
 
-OK (skipped=1)
+OK
