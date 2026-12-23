@@ -119,7 +119,7 @@ def add_heading_1(doc: docx.Document, text: str, page_break: bool = False) -> No
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.line_spacing = 1.3
     p.paragraph_format.keep_with_next = True
-    add_run(p, text.upper(), size=14, bold=True, color=BLUE_TITLE)
+    add_run(p, text.upper(), size=14, bold=True, color=BLACK)
 
 
 def add_heading_2(doc: docx.Document, text: str) -> None:
